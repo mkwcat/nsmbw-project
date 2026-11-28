@@ -472,7 +472,7 @@ constexpr auto type_name() noexcept {
 template <typename E>
 inline constexpr auto type_name_v = type_name<E>();
 
-template <auto V>
+template <auto V, class T = decltype(V), auto V2 = V>
 constexpr auto n() noexcept {
   static_assert(is_enum_v<decltype(V)>, "magic_enum::detail::n requires enum type.");
 
@@ -799,8 +799,16 @@ constexpr enum_subtype subtype(std::false_type) noexcept {
 template <typename E, typename D = std::decay_t<E>>
 inline constexpr auto subtype_v = subtype<D>(std::is_enum<D>{});
 
+namespace detail {
+// For compatibility with custom mangling
 template <typename E, enum_subtype S>
-inline constexpr auto values_v = values<E, S>();
+struct values_storage {
+  static constexpr auto values_v = values<E, S>();
+};
+}
+
+template <typename E, enum_subtype S>
+inline constexpr auto& values_v = detail::values_storage<E, S>::values_v;
 
 template <typename E, enum_subtype S, typename D = std::decay_t<E>>
 using values_t = decltype((values_v<D, S>));
@@ -821,11 +829,11 @@ constexpr auto names(std::index_sequence<I...>) noexcept {
 }
 
 namespace detail {
-  // For compatibility with custom mangling
+// For compatibility with custom mangling
 template <typename E, enum_subtype S>
-  struct names_storage {
-    static inline constexpr auto names_v = names<E, S>(std::make_index_sequence<count_v<E, S>>{});
-  };
+struct names_storage {
+  static constexpr auto names_v = names<E, S>(std::make_index_sequence<count_v<E, S>>{});
+};
 }
 
 template <typename E, enum_subtype S>

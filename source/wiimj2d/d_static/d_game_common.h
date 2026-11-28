@@ -84,6 +84,9 @@ bool CalculateTiltShoulder(
 /* 0x800B4CF0 @unofficial */
 void MiniGameWireFacePosEffect(const mVec3_c&);
 
+/* 0x800B4E30 */
+bool isNowCourseClear();
+
 /* 0x800B5340 */
 bool chkContinue();
 

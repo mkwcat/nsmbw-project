@@ -137,7 +137,7 @@ constexpr array<remove_cv_t<T>, N> to_array(
 
 template <class T, size_t N>
 constexpr array<remove_cv_t<T>, N> to_array(
-    T (&&a)[N], monostate = {}
+    T (&&a)[N]
 ) {
     if constexpr (is_trivially_default_constructible_v<T>) {
         array<remove_cv_t<T>, N> ret;

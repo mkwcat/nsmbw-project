@@ -18,27 +18,31 @@ bool LytBase_c::build(const char* lytName, d2d::ResAccMult_c* resAcc);
 bool LytBase_c::ReadResource(const char* arcName, bool param2);
 
 [[nsmbw(0x800C8E50)]]
-void LytBase_c::NPaneRegister(const char** paneNames, nw4r::lyt::Pane** nullPanes, int count);
+void LytBase_c::NPaneRegister(const char* const* paneNames, nw4r::lyt::Pane** nullPanes, int count);
 
 [[nsmbw(0x800C8EC0)]]
-void LytBase_c::WPaneRegister(const char** windowNames, nw4r::lyt::Window** windowPanes, int count);
+void LytBase_c::WPaneRegister(
+    const char* const* paneNames, nw4r::lyt::Window** windowPanes, int count
+);
 
 [[nsmbw(0x800C8F30)]]
 void LytBase_c::PPaneRegister(
-    const char** pictureNames, nw4r::lyt::Picture** picturePanes, int count
+    const char* const* paneNames, nw4r::lyt::Picture** picturePanes, int count
 );
 
 [[nsmbw(0x800C8FA0)]]
-void LytBase_c::TPaneRegister(const char** paneNames, LytTextBox_c** textBoxPanes, int count);
+void LytBase_c::TPaneRegister(const char* const* paneNames, LytTextBox_c** textBoxPanes, int count);
 
 [[nsmbw(0x800C9010)]]
-void LytBase_c::TPaneNameRegister(const char** paneNames, const int* param2, int param3, int count);
+void LytBase_c::TPaneNameRegister(
+    const char* const* paneNames, const int* msgNoLow, int msgNoHigh, int count
+);
 
 [[nsmbw(0x800C90A0)]]
-void LytBase_c::AnimeResRegister(const char** animNames, int count);
+void LytBase_c::AnimeResRegister(const char* const* animNames, int count);
 
 [[nsmbw(0x800C91E0)]]
-void LytBase_c::GroupRegister(const char** groupNames, const int* param2, int count);
+void LytBase_c::GroupRegister(const char* const* groupNames, const int* animeRes, int count);
 
 [[nsmbw(0x800C94C0)]]
 void LytBase_c::ReverseAnimeStartSetup(int group, bool param2);

@@ -12,6 +12,7 @@
 #include "d_gamerule.h"
 #include "d_info.h"
 #include "d_lytbase.h"
+#include "d_lytbaseregistry.h"
 #include "d_mj2d_game.h"
 #include "d_multi_manager.h"
 #include "d_pause_manager.h"

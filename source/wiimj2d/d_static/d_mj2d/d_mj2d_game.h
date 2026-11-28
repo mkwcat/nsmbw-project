@@ -3,7 +3,7 @@
 #include <bitset>
 #include <component/c_bitmask.h>
 #include <slu/array.hpp>
-#include <slu/enum.hpp>
+#include <slu/enumops.hpp>
 
 /**
  * The maximum amount of ambush enemies per world map.

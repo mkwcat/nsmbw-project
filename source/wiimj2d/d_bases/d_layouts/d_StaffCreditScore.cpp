@@ -7,9 +7,11 @@
 #include "d_a_player.h"
 #include "d_a_player_demo_manager.h"
 #include "d_game_common.h"
+#include "d_lytbaseregistry.h"
 #include "d_lyttextbox.h"
 #include "d_message.h"
 #include "d_mj2d_game.h"
+#include <algorithm>
 
 [[nsmbw(0x807ADAD0)]]
 dStaffCreditScore_c* dStaffCreditScore_c_classInit() {
@@ -177,9 +179,7 @@ void dStaffCreditScore_c::initializeState_HighScoreCheck() {
         SndSceneMgr::sInstance->startStaffCreditHiscore();
     }
 
-    if (mHighScore < mMaxCoinNum) {
-        mHighScore = mMaxCoinNum;
-    }
+    mHighScore = std::max(mHighScore, mMaxCoinNum);
 }
 
 [[nsmbw(0x807AE750)]]
@@ -195,7 +195,7 @@ void dStaffCreditScore_c::initializeState_No1PlayerKiMe() {
     if (mWinPlayerID > -1) {
         for (int i = 0; i < PLAYER_COUNT; i++) {
             dAcPy_c* ply = daPyMng_c::getPlayer(i);
-            if (mIsWinPlayer[i] && ply != 0x0) {
+            if (mIsWinPlayer[i] && ply != nullptr) {
                 ply->UNDEF_80052290(2);
             }
         }
@@ -208,7 +208,7 @@ void dStaffCreditScore_c::executeState_No1PlayerKiMe() {
     if (mWinPlayerID > -1) {
         for (int i = 0; i < PLAYER_COUNT; i++) {
             dAcPy_c* ply = daPyMng_c::getPlayer(i);
-            if (mIsWinPlayer[i] && ply != 0x0) {
+            if (mIsWinPlayer[i] && ply != nullptr) {
                 // Check if we're waiting on anims
                 if (ply->mPyMdlMng.mModel->mCurrentAnm != 0) {
                     delayEndWait = true;

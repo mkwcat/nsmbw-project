@@ -9,10 +9,11 @@
 
 namespace slu {
 
+template <auto... V>
+struct value_pack;
+
 template <class... T>
 struct type_pack {
-    using size_type = misc::uint_to_hold<sizeof...(T)>;
-
     template <size_type I>
     using at                        = T...[I];
 
@@ -30,17 +31,32 @@ struct type_pack {
     static constexpr bool contains = [] {
         return (__is_same_as(U, T) || ...);
     };
+
+    template <class U, class CasePack>
+        requires(CasePack::size == size)
+    using transform_type_pack = CasePack::template at<find<U>>;
+
+    template <class U, class... Cases>
+        requires(sizeof...(Cases) == size)
+    using transform_type = transform_type_pack<U, type_pack<Cases...>>;
+
+    template <class U, class CasePack>
+        requires(CasePack::size == size)
+    static constexpr decltype(auto) transform_value_pack = CasePack::template at<find<U>>;
+
+    template <class U, auto... Cases>
+        requires(sizeof...(Cases) == size)
+    static constexpr decltype(auto) transform_value = transform_value_pack<U, value_pack<Cases...>>;
 };
 
 template <class... T>
 struct type_switch : type_pack<T...> {
-    type_pack<T...>::size_type index;
+    using size_type = misc::uint_to_hold<sizeof...(T)>;
+    size_type index;
 };
 
 template <auto... V>
 struct value_pack {
-    using size_type = misc::uint_to_hold<sizeof...(V)>;
-
     template <size_type I>
     static constexpr decltype(auto) at   = V...[I];
 
@@ -58,6 +74,22 @@ struct value_pack {
     static constexpr bool contains = [] {
         return ((U == V) || ...);
     };
+
+    template <auto U, class CasePack>
+        requires(CasePack::size == size)
+    using transform_type_pack = CasePack::template at<find<U>>;
+
+    template <auto U, class... Cases>
+        requires(sizeof...(Cases) == size)
+    using transform_type = transform_type_pack<U, type_pack<Cases...>>;
+
+    template <auto U, class CasePack>
+        requires(CasePack::size == size)
+    static constexpr decltype(auto) transform_value_pack = CasePack::template at<find<U>>;
+
+    template <auto U, auto... Cases>
+        requires(sizeof...(Cases) == size)
+    static constexpr decltype(auto) transform_value = transform_value_pack<U, value_pack<Cases...>>;
 };
 
 namespace detail {

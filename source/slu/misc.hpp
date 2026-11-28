@@ -6,6 +6,7 @@
 #pragma once
 
 #include "base_types.hpp"
+#include "concepts.hpp"
 
 namespace slu {
 
@@ -52,6 +53,19 @@ public:
 
     template <unsigned long long N>
     using uint_to_hold = uint_of_bits<sizeof(long long) * 8 - __builtin_clzll(N)>;
+
+public:
+    template <concepts::array_of<const char*> T>
+    static consteval int string_index(
+        const T& array, const char* s
+    ) {
+        for (const char* const& e : array) {
+            if (!__builtin_strcmp(e, s)) {
+                return &e - &array[0];
+            }
+        }
+        __builtin_unreachable();
+    }
 };
 
 } // namespace slu

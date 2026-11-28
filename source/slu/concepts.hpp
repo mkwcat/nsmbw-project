@@ -10,6 +10,9 @@ namespace slu::concepts {
 template <class T, class U>
 concept same_as = __is_same_as(T, U);
 
+template <class T, class U>
+concept same_as_no_cvref = __is_same_as(__remove_cvref(T), __remove_cvref(U));
+
 template <class T>
 concept is_void = __is_void(T);
 
@@ -84,5 +87,15 @@ concept same_templated_type = !!detail::same_templated_type<__remove_cvref(T), T
 template <class T, template <auto...> class Template>
 concept same_value_templated_type =
     !!detail::same_value_templated_type<__remove_cvref(T), Template>::value;
+
+template <class T, class ElemType = char>
+concept array_of = requires(T t) {
+    { t[0] } -> same_as_no_cvref<ElemType>;
+};
+
+template <class T, class CharType = char>
+concept array_of_string = requires(T t) {
+    { t[0] } -> array_of<CharType>;
+};
 
 } // namespace slu::concepts

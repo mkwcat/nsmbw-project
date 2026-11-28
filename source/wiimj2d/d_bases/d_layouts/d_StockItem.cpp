@@ -9,6 +9,7 @@
 #include "d_a_wm_2DPlayer.h"
 #include "d_a_wm_Item.h"
 #include "d_audio.h"
+#include "d_lytbaseregistry.h"
 #include "d_mj2d_game.h"
 #include "d_wm_seManager.h"
 #include <iterator>

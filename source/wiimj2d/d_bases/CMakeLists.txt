@@ -93,7 +93,7 @@ target_sources(project PRIVATE
 # NSMBW          .text:  0x80157820 - 0x8015A480
     d_layouts/d_gamedisplay.cpp
 # NSMBW          .text:  0x8015A480 - 0x8015BA70
-    # d_layouts/d_pausewindow.cpp
+    d_layouts/d_pausewindow.cpp
 # NSMBW          .text:  0x8015BA70 - 0x8015F270
     d_scenes/d_s_boot.cpp
 )

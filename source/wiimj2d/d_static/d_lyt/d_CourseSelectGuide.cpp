@@ -5,6 +5,7 @@
 
 #include "d_a_player_manager.h"
 #include "d_game_common.h"
+#include "d_lytbaseregistry.h"
 #include <algorithm>
 
 [[nsmbw_data(0x80429EDC)]]

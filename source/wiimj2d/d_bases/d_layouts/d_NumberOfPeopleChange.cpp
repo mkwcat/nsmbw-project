@@ -16,6 +16,7 @@
 #include "d_game_key.h"
 #include "d_game_key_core.h"
 #include "d_info.h"
+#include "d_lytbaseregistry.h"
 #include "d_message.h"
 #include "d_mj2d_game.h"
 #include "d_profile.h"
@@ -157,18 +158,7 @@ bool dNumberOfPeopleChange_c::createLayout() {
 
     mLayout.build("characterChange_70.brlyt");
 
-    enum {
-        inWindow,
-        inYesNoButtons,
-        onYesNoButtons,
-        idleYesNoButtons,
-        hitYesNoButtons,
-        offYesNoButtons,
-        outWindow,
-        outWindowInCourseSelectMenu,
-    };
-
-    mLayout.AnimeResRegister({
+    constexpr const char* cAnimeRes[] = {
         "characterChange_70_inWindow.brlan",
         "characterChange_70_inYesNoButtons.brlan",
         "characterChange_70_onYesNoButtons.brlan",
@@ -177,27 +167,29 @@ bool dNumberOfPeopleChange_c::createLayout() {
         "characterChange_70_offYesNoButtons.brlan",
         "characterChange_70_outWindow.brlan",
         "characterChange_70_outWindowInCourseSelectMenu.brlan",
-    });
+    };
+
+    mLayout.AnimeResRegister(cAnimeRes);
 
     mLayout.GroupRegister({
-        {"A00_Window", inWindow},
-        {"D00_guide", inWindow},
-        {"C00_yesButton", inYesNoButtons},
-        {"C01_noButton", inYesNoButtons},
-        {"D00_guide", inYesNoButtons},
-        {"D00_guide", inYesNoButtons},
-        {"C00_yesButton", onYesNoButtons},
-        {"C01_noButton", onYesNoButtons},
-        {"C00_yesButton", idleYesNoButtons},
-        {"C01_noButton", idleYesNoButtons},
-        {"C00_yesButton", hitYesNoButtons},
-        {"C01_noButton", hitYesNoButtons},
-        {"C00_yesButton", offYesNoButtons},
-        {"C01_noButton", offYesNoButtons},
-        {"A00_Window", outWindow},
-        {"D00_guide", outWindow},
-        {"A00_Window", outWindowInCourseSelectMenu},
-        {"D00_guide", outWindowInCourseSelectMenu},
+        {"A00_Window", cAnimeRes, "characterChange_70_inWindow.brlan"},
+        {"D00_guide", cAnimeRes, "characterChange_70_inWindow.brlan"},
+        {"C00_yesButton", cAnimeRes, "characterChange_70_inYesNoButtons.brlan"},
+        {"C01_noButton", cAnimeRes, "characterChange_70_inYesNoButtons.brlan"},
+        {"D00_guide", cAnimeRes, "characterChange_70_inYesNoButtons.brlan"},
+        {"D00_guide", cAnimeRes, "characterChange_70_inYesNoButtons.brlan"},
+        {"C00_yesButton", cAnimeRes, "characterChange_70_onYesNoButtons.brlan"},
+        {"C01_noButton", cAnimeRes, "characterChange_70_onYesNoButtons.brlan"},
+        {"C00_yesButton", cAnimeRes, "characterChange_70_idleYesNoButtons.brlan"},
+        {"C01_noButton", cAnimeRes, "characterChange_70_idleYesNoButtons.brlan"},
+        {"C00_yesButton", cAnimeRes, "characterChange_70_hitYesNoButtons.brlan"},
+        {"C01_noButton", cAnimeRes, "characterChange_70_hitYesNoButtons.brlan"},
+        {"C00_yesButton", cAnimeRes, "characterChange_70_offYesNoButtons.brlan"},
+        {"C01_noButton", cAnimeRes, "characterChange_70_offYesNoButtons.brlan"},
+        {"A00_Window", cAnimeRes, "characterChange_70_outWindow.brlan"},
+        {"D00_guide", cAnimeRes, "characterChange_70_outWindow.brlan"},
+        {"A00_Window", cAnimeRes, "characterChange_70_outWindowInCourseSelectMenu.brlan"},
+        {"D00_guide", cAnimeRes, "characterChange_70_outWindowInCourseSelectMenu.brlan"},
     });
 
     mpRootPane = mLayout.getRootPane();

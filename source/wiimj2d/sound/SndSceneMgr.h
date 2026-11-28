@@ -1,6 +1,6 @@
 #pragma once
 
-#include <slu/enum.hpp>
+#include <slu/enumops.hpp>
 
 class SndSceneMgr {
 public:

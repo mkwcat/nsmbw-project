@@ -10,6 +10,7 @@
 #include "d_game_key.h"
 #include "d_game_key_core.h"
 #include "d_info.h"
+#include "d_lytbaseregistry.h"
 #include "m_pad.h"
 #include <revolution/wpad.h>
 

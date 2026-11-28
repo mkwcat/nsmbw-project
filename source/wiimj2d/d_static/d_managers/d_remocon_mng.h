@@ -211,7 +211,7 @@ private:
     /* 0x50 */ int                             mBattery;
     /* 0x54 */ bool                            mAllowConnect;
     /* 0x55 */ bool                            mEnableMotor;
-    /* 0x56 */ slu::enum_value<s8, mPad::CH_e> mChannel;
+    /* 0x56 */ slu::sized_enum<s8, mPad::CH_e> mChannel;
     /* 0x58 */ int                             m0x58;
     /* 0x5C */ sStateMgrDefault_c<dConnect_c>  mStateMgr;
 

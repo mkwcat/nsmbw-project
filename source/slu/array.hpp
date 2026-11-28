@@ -7,10 +7,12 @@
 
 #include "slu/base_types.hpp"
 #include "slu/concepts.hpp"
+#include <type_traits>
+#include <utility>
 
 namespace slu {
 
-template <class T, base_types::size_type N, class S = base_types::size_type>
+template <class T, std::size_t N, class S = std::size_t>
 class array {
 public:
     // Nested Types
@@ -43,25 +45,25 @@ public:
     constexpr reference at(
         size_type index
     ) noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr const_reference at(
         size_type index
     ) const noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr reference operator[](
         size_type index
     ) noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr const_reference operator[](
         size_type index
     ) const noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr pointer data() noexcept { return m_data; }
@@ -100,14 +102,14 @@ public:
         const value_type& value
     ) noexcept {
         array array = {};
-        for (base_types::size_type i = 0; i < N; i++) {
+        for (std::size_t i = 0; i < N; i++) {
             array.m_data[i] = value;
         }
         return array;
     }
 };
 
-template <class T, base_types::size_type N, class S>
+template <class T, std::size_t N, class S>
 class array<T, N, S>::ref {
     friend class array<T, N, S>;
 
@@ -147,25 +149,25 @@ public:
     constexpr reference at(
         size_type index
     ) noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr const_reference at(
         size_type index
     ) const noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr reference operator[](
         size_type index
     ) noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr const_reference operator[](
         size_type index
     ) const noexcept {
-        return m_data[static_cast<base_types::size_type>(index)];
+        return m_data[static_cast<std::size_t>(index)];
     }
 
     constexpr ref& operator=(const ref& other) noexcept = default;
@@ -204,11 +206,87 @@ public:
 };
 
 template <class T, concepts::enumerator S>
-using enum_array = array<T, static_cast<base_types::size_type>(S::COUNT), S>;
+using enum_array = array<T, static_cast<std::size_t>(S::COUNT), S>;
 
-template <class T, base_types::size_type N>
-static constexpr bool valid_index(
-    base_types::size_type n, const T (&a)[N]
+namespace detail {
+template <class T, class U, std::size_t N, std::size_t... I>
+constexpr array<std::remove_cv_t<T>, N> to_array(
+    U (&a)[N], std::index_sequence<I...>
+) {
+    return {{a[I]...}};
+}
+
+template <class T, class U, size_t N, size_t... I>
+constexpr array<std::remove_cv_t<T>, N> to_array(
+    U (&&a)[N], std::index_sequence<I...>
+) {
+    return {{std::move(a[I])...}};
+}
+} // namespace detail
+
+template <class T, size_t N>
+constexpr array<std::remove_cv_t<T>, N> to_array(
+    T (&a)[N]
+) {
+    if constexpr (std::is_trivially_default_constructible_v<T>) {
+        array<std::remove_cv_t<T>, N> ret;
+        for (size_t i = 0; i < N; i++) {
+            ret[i] = a[i];
+        }
+        return ret;
+    } else {
+        return detail::to_array<T, N>(a, std::make_index_sequence<N>{});
+    }
+}
+
+template <class T, size_t N>
+constexpr array<std::remove_cv_t<T>, N> to_array(
+    T (&&a)[N]
+) {
+    if constexpr (std::is_trivially_default_constructible_v<T>) {
+        array<std::remove_cv_t<T>, N> ret;
+        for (size_t i = 0; i < N; i++) {
+            ret[i] = move(a[i]);
+        }
+        return ret;
+    } else {
+        return detail::to_array<T, N>(move(a), std::make_index_sequence<N>{});
+    }
+}
+
+template <class T, class U, size_t N>
+constexpr array<std::remove_cv_t<T>, N> to_array(
+    U (&a)[N]
+) {
+    if constexpr (std::is_trivially_default_constructible_v<T>) {
+        array<std::remove_cv_t<T>, N> ret;
+        for (size_t i = 0; i < N; i++) {
+            ret[i] = a[i];
+        }
+        return ret;
+    } else {
+        return detail::to_array<T, N>(a, std::make_index_sequence<N>{});
+    }
+}
+
+template <class T, class U, size_t N>
+constexpr array<std::remove_cv_t<T>, N> to_array(
+    U (&&a)[N]
+) {
+    if constexpr (std::is_trivially_default_constructible_v<T>) {
+        array<std::remove_cv_t<T>, N> ret;
+        for (size_t i = 0; i < N; i++) {
+            ret[i] = move(a[i]);
+        }
+        return ret;
+    } else {
+        return detail::to_array<T, N>(move(a), std::make_index_sequence<N>{});
+    }
+}
+
+template <class T, std::size_t N>
+constexpr bool valid_index(
+    std::size_t n, const T (&a)[N]
 ) {
     return n < N;
 }

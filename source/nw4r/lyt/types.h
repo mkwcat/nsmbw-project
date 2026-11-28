@@ -5,6 +5,13 @@
 
 namespace nw4r::lyt {
 
+class Layout;
+class Material;
+class Pane;
+class Picture;
+class TextBox;
+class Window;
+
 enum VertexColor {
     VERTEXCOLOR_LT,
     VERTEXCOLOR_RT,

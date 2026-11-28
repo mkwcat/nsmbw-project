@@ -3,6 +3,7 @@
 
 #include "d_MiniGameWire.h"
 
+#include "d_lytbaseregistry.h"
 #include "d_mj2d_game.h"
 
 [[nsmbw(0x8078DA20)]]

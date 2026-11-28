@@ -8,6 +8,7 @@
 #include "d_a_player_manager.h"
 #include "d_ef.h"
 #include "d_game_common.h"
+#include "d_lytbaseregistry.h"
 #include "d_mj2d_game.h"
 #include "d_profile.h"
 #include "d_save_manager.h"

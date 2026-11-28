@@ -8,9 +8,11 @@
 #include "d_a_player_manager.h"
 #include "d_game_common.h"
 #include "d_info.h"
+#include "d_lytbaseregistry.h"
 #include "d_message.h"
 #include "d_msgres.h"
 #include <algorithm>
+#include <nw4r/lyt/picture.h>
 
 [[nsmbw(0x80B6BCC0)]]
 void dPreGame_c::setPlayerRest() {

@@ -5,9 +5,11 @@
 
 #include "d_a_player_manager.h"
 #include "d_game_common.h"
+#include "d_lytbaseregistry.h"
 #include "d_mj2d_game.h"
-#include "slu/array.hpp"
 #include <algorithm>
+#include <nw4r/lyt/picture.h>
+#include <slu/array.hpp>
 
 [[nsmbw(0x80772A50)]]
 dCharacterChangeSelectContents_c* dCharacterChangeSelectContents_c_classInit() {

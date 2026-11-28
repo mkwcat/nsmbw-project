@@ -5,73 +5,44 @@
 
 #pragma once
 
+#include "magic_enum/magic_enum.hpp"
 #include "slu/concepts.hpp"
 #include <type_traits>
-#include <utility>
 
 namespace slu {
 
-#define ENUM_ALLOW_BITWISE(X_TYPE) \
-    constexpr X_TYPE operator~(X_TYPE a) { \
-        return static_cast<X_TYPE>(~std::to_underlying(a)); \
-    } \
-    constexpr X_TYPE operator&(X_TYPE a, X_TYPE b) { \
-        return static_cast<X_TYPE>(std::to_underlying(a) & std::to_underlying(b)); \
-    } \
-    constexpr X_TYPE operator|(X_TYPE a, X_TYPE b) { \
-        return static_cast<X_TYPE>(std::to_underlying(a) | std::to_underlying(b)); \
-    } \
-    constexpr X_TYPE operator^(X_TYPE a, X_TYPE b) { \
-        return static_cast<X_TYPE>(std::to_underlying(a) ^ std::to_underlying(b)); \
-    } \
-    constexpr X_TYPE& operator&=(X_TYPE& a, X_TYPE b) { \
-        return a = a & b; \
-    } \
-    constexpr X_TYPE& operator|=(X_TYPE& a, X_TYPE b) { \
-        return a = a | b; \
-    } \
-    constexpr X_TYPE& operator^=(X_TYPE& a, X_TYPE b) { \
-        return a = a ^ b; \
-    } \
-    constexpr bool operator!(const X_TYPE& a) { \
-        return !std::to_underlying(a); \
-    }
-
-#define ENUM_ALLOW_PROMOTION(X_TYPE) \
-    constexpr std::underlying_type_t<X_TYPE> operator+(X_TYPE a) { \
-        return std::to_underlying(a); \
-    }
+using namespace magic_enum;
 
 template <class SizeType, class ValueType>
-class [[gnu::packed]] enum_value {
+class [[gnu::packed]] sized_enum {
     static_assert(std::is_enum_v<ValueType>, "ValueType must be an enum type");
     static_assert(std::is_integral_v<SizeType>, "SizeType must be an integral type");
 
     SizeType m_underlying_value;
 
 public:
-    constexpr enum_value()
+    constexpr sized_enum()
         : m_underlying_value(0) {}
 
-    constexpr enum_value(
+    constexpr sized_enum(
         ValueType value
     )
         : m_underlying_value(static_cast<SizeType>(value)) {}
 
-    constexpr enum_value(
-        const enum_value& other
+    constexpr sized_enum(
+        const sized_enum& other
     )
         : m_underlying_value(other.m_underlying_value) {}
 
     template <class OtherSizeType>
-    constexpr enum_value(
-        const enum_value<OtherSizeType, ValueType>& other
+    constexpr sized_enum(
+        const sized_enum<OtherSizeType, ValueType>& other
     )
         : m_underlying_value(static_cast<SizeType>(other)) {}
 
     constexpr operator ValueType() const { return static_cast<ValueType>(m_underlying_value); }
 
-    constexpr enum_value& operator=(
+    constexpr sized_enum& operator=(
         ValueType value
     ) {
         m_underlying_value = static_cast<SizeType>(value);
@@ -79,8 +50,8 @@ public:
     }
 
     template <class OtherSizeType>
-    constexpr enum_value& operator=(
-        const enum_value<OtherSizeType, ValueType>& other
+    constexpr sized_enum& operator=(
+        const sized_enum<OtherSizeType, ValueType>& other
     ) {
         m_underlying_value = static_cast<SizeType>(other);
         return *this;
@@ -94,7 +65,7 @@ public:
 
     template <class OtherSizeType>
     constexpr bool operator==(
-        const enum_value<OtherSizeType, ValueType>& other
+        const sized_enum<OtherSizeType, ValueType>& other
     ) const {
         return m_underlying_value == static_cast<SizeType>(other);
     }
@@ -107,7 +78,7 @@ public:
 
     template <class OtherSizeType>
     constexpr bool operator<(
-        const enum_value<OtherSizeType, ValueType>& other
+        const sized_enum<OtherSizeType, ValueType>& other
     ) const {
         return m_underlying_value < static_cast<SizeType>(other);
     }
@@ -120,7 +91,7 @@ public:
 
     template <class OtherSizeType>
     constexpr bool operator<=(
-        const enum_value<OtherSizeType, ValueType>& other
+        const sized_enum<OtherSizeType, ValueType>& other
     ) const {
         return m_underlying_value <= static_cast<SizeType>(other);
     }
@@ -138,7 +109,7 @@ public:
 
 namespace std {
 template <class SizeType, class ValueType>
-struct underlying_type<slu::enum_value<SizeType, ValueType>> {
+struct underlying_type<slu::sized_enum<SizeType, ValueType>> {
     using type = SizeType;
 };
 } // namespace std

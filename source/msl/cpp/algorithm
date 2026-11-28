@@ -6,35 +6,35 @@
 namespace std {
 
 template <class T>
-constexpr inline const T& min(
+constexpr const T& min(
     const T& l, const T& r
 ) {
     return (r < l) ? r : l;
 }
 
 template <class T>
-constexpr inline const T& max(
+constexpr const T& max(
     const T& l, const T& r
 ) {
     return (l < r) ? r : l;
 }
 
 template <class T>
-constexpr inline const T& clamp(
+constexpr const T& clamp(
     const T& v, const T& lo, const T& hi
 ) {
     return (v < lo) ? lo : (hi < v) ? hi : v;
 }
 
 template <class T, class Compare>
-constexpr inline const T& clamp(
+constexpr const T& clamp(
     const T& v, const T& lo, const T& hi, Compare comp
 ) {
     return comp(v, lo) ? lo : comp(hi, v) ? hi : v;
 }
 
 template <class Iterator, class Compare>
-constexpr inline void sort(
+constexpr void sort(
     Iterator begin, Iterator end, Compare comp
 ) {
     auto partition = [](Iterator begin, Iterator end, Compare comp) {
@@ -62,7 +62,7 @@ constexpr inline void sort(
 }
 
 template <class Iterator>
-constexpr inline void sort(
+constexpr void sort(
     Iterator begin, Iterator end
 ) {
     sort(begin, end, [](auto l, auto r) {
@@ -152,6 +152,27 @@ ForwardIt lower_bound(
         }
     }
     return first;
+}
+
+template <class InputIt, class OutputIt, class UnaryOp>
+constexpr OutputIt transform(
+    InputIt first1, InputIt last1, OutputIt d_first, UnaryOp unary_op
+) {
+    for (; first1 != last1; d_first++, first1++) {
+        *d_first = unary_op(*first1);
+    }
+    return d_first;
+}
+
+template <class InputIt1, class InputIt2, class OutputIt, class BinaryOp>
+constexpr OutputIt transform(
+    InputIt1 first1, InputIt1 last1, InputIt2 first2, OutputIt d_first, BinaryOp binary_op
+) {
+    for (; first1 != last1; d_first++, first1++, first2++) {
+        *d_first = binary_op(*first1, *first2);
+    }
+
+    return d_first;
 }
 
 } // namespace std
