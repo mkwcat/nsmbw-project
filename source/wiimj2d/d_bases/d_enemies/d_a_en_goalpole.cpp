@@ -11,7 +11,7 @@
 #include <nw4r/math/arithmetic.h>
 
 [[nsmbw(0x80A096E0)]]
-daEnGlpole_c* daEnGlpole_c_classInit() {
+fBase_c* daEnGlpole_c_classInit() {
     return new daEnGlpole_c();
 }
 
@@ -413,7 +413,7 @@ void daEnGlpole_c::FUN_80A0A9F0() ASM_METHOD(
 /* 80A0A9F4 39400000 */  li       r10, 0;
 /* 80A0A9F8 38000003 */  li       r0, 3;
 UNDEF_80a0aa00:;
-/* 80A0AA00          */  addi     r8, r3, daEnGlpole_c_OFFSET_mPlayerPos - 0x438;
+/* 80A0AA00          */  addi     r8, r3, daEnGlpole_c_OFFSET_mPlayerPos - 0xA38;
 /* 80A0AA04 7C0903A6 */  mtctr    r0;
 UNDEF_80a0aa08:;
 /* 80A0AA08 89280A44 */  lbz      r9, 2628(r8);
