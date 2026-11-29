@@ -204,15 +204,15 @@
             Memory patch: Expand layout heap
         -->
         <!-- EU -->
-        <memory offset="0x800B64E0" value="3C800012" original="3C800010"/>
+        <memory offset="0x800B64E0" value="3C800014" original="3C800010"/>
         <!-- US -->
-        <memory offset="0x800B6490" value="3C800012" original="3C800010"/>
+        <memory offset="0x800B6490" value="3C800014" original="3C800010"/>
         <!-- JP -->
-        <memory offset="0x800B6410" value="3C800012" original="3C800010"/>
+        <memory offset="0x800B6410" value="3C800014" original="3C800010"/>
         <!-- KR/TW -->
-        <memory offset="0x800B65A0" value="3C800012" original="3C800010"/>
+        <memory offset="0x800B65A0" value="3C800014" original="3C800010"/>
         <!-- CN -->
-        <memory offset="0x800B6790" value="3C800012" original="3C800010"/>
+        <memory offset="0x800B6790" value="3C800014" original="3C800010"/>
         <!--
             Memory patch: Disable exception handler input sequence
         -->
