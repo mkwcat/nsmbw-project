@@ -5,15 +5,6 @@
 
 namespace std {
 
-template <class T1, class T2>
-struct pair {
-    using first_type  = T1;
-    using second_type = T2;
-
-    T1 first;
-    T2 second;
-};
-
 template <class T>
 constexpr std::remove_reference_t<T>&& move(
     T&& t
@@ -45,6 +36,22 @@ constexpr T&& forward(
     std::remove_reference_t<T>&& t
 ) noexcept {
     return static_cast<T&&>(t);
+}
+
+template <class T1, class T2>
+struct pair {
+    using first_type  = T1;
+    using second_type = T2;
+
+    T1 first;
+    T2 second;
+};
+
+template <class T1, class T2>
+constexpr std::pair<std::unwrap_ref_decay_t<T1>, std::unwrap_ref_decay_t<T2>> make_pair(
+    T1&& x, T2&& y
+) {
+    return {std::forward<T1>(x), std::forward<T1>(y)};
 }
 
 template <class T>
@@ -129,6 +136,11 @@ constexpr underlying_type_t<Enum> to_underlying(
     Enum e
 ) noexcept {
     return static_cast<underlying_type_t<Enum>>(e);
+}
+
+template <class T>
+std::add_rvalue_reference_t<T> declval() noexcept {
+    static_assert(false, "declval not allowed in an evaluated context");
 }
 
 } // namespace std

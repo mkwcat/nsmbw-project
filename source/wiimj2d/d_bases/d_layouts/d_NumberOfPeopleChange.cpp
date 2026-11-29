@@ -349,14 +349,14 @@ void dNumberOfPeopleChange_c::setCcLytPosition() {
         mVec3_c                  pos2   = {mtx2[0][3], mtx2[1][3], 0.0f};
         mVec2_c                  scale3 = {mtx3[0][0], mtx3[1][1]};
 
-        contents->mpaSelectConPane[1]->SetTranslate(pos2);
-        contents->mpaSelectConPane[1]->SetScale(scale3);
+        contents->mNPane[dCharacterChangeSelectContents_c::N_cSelectCon_01]->SetTranslate(pos2);
+        contents->mNPane[dCharacterChangeSelectContents_c::N_cSelectCon_01]->SetScale(scale3);
 
         const nw4r::math::MTX34& mtx4 = base->mp0x26C->GetGlobalMtx();
         mVec3_c                  pos4 = {mtx4[0][3], mtx4[1][3], 0.0f};
 
-        contents->mpaSelectConPane[0]->SetTranslate(pos4);
-        contents->mpaSelectConPane[0]->SetScale(scale3);
+        contents->mNPane[dCharacterChangeSelectContents_c::N_cSelectCon_00]->SetTranslate(pos4);
+        contents->mNPane[dCharacterChangeSelectContents_c::N_cSelectCon_00]->SetScale(scale3);
 
         arrow->mp0x244->SetScale(scale3);
     }

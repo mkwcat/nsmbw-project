@@ -21,9 +21,8 @@ struct type_pack {
 
     template <class U>
     static constexpr size_type find = [] {
-        size_type i   = 0;
         size_type pos = 0;
-        (void) ((__is_same_as(U, T) ? (pos = i, true) : (i++, false)) || ...);
+        (void) ((__is_same_as(U, T) || (pos++, false)) || ...);
         return pos;
     }();
 
@@ -50,10 +49,7 @@ struct type_pack {
 };
 
 template <class... T>
-struct type_switch : type_pack<T...> {
-    using size_type = misc::uint_to_hold<sizeof...(T)>;
-    size_type index;
-};
+using type_switch = misc::uint_to_hold<sizeof...(T)>;
 
 template <auto... V>
 struct value_pack {
@@ -64,9 +60,8 @@ struct value_pack {
 
     template <auto U>
     static constexpr size_type find = [] {
-        size_type i   = 0;
         size_type pos = 0;
-        (void) ((U == V ? (pos = i, true) : (i++, false)) || ...);
+        (void) ((__is_same_as(value_pack<V>, value_pack<U>) || (pos++, false)) || ...);
         return pos;
     }();
 

@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <nw4r/lyt/picture.h>
 #include <slu/array.hpp>
+#include <variant>
 
 [[nsmbw(0x80772A50)]]
 dCharacterChangeSelectContents_c* dCharacterChangeSelectContents_c_classInit() {
@@ -37,92 +38,61 @@ bool dCharacterChangeSelectContents_c::createLayout() {
 
     mpRootPane = mLayout.getRootPane();
 
-    mLayout.NPaneRegister(
-        StringArray{
-            "N_cSelectCon_00",
-            "N_cSelectCon_01",
-        },
-        mpaSelectConPane, 2
-    );
+    mLayout.AutoPaneRegister(mNPane);
+    mLayout.AutoPaneRegister(mPPane);
+    mLayout.AutoPaneRegister(mTPane);
 
-    mLayout.PPaneRegister(
-        StringArray{
-            "PbuttonShadow_00",
-            "PbuttonShadow_01",
-            "P_lui_00",
-            "P_lui_01",
-            "P_kinoB_00",
-            "P_kinoB_01",
-            "P_kinoY_00",
-            "P_kinoY_01",
-        },
-        mpaPictures, 8
-    );
-    mLayout.TPaneRegister(
-        StringArray{
-            "T_zanki_01",
-            "T_zanki_00",
-            "T_kakeru_00",
-            "T_kakeru_01",
-        },
-        mpaTextBoxes, 4
-    );
-
-    // Register the Mario panes as well
-    mLayout.PPaneRegister(
-        StringArray{
-            "P_mar_00",
-            "P_mar_01",
-        },
-        mpaMarioPictures, 2
-    );
+    // Register the extra panes as well
+    mLayout.AutoPaneRegister(mPPaneEx);
 
     return ret;
-}
-
-void dCharacterChangeSelectContents_c::setMarioIconVisible(
-    int param2
-) {
-    dGameCom::LayoutDispNumber(mLives[0], 2, mpaTextBoxes[param2], false);
-    mpaPictures[param2]->SetVisible(true);
 }
 
 [[nsmbw(0x80773220)]]
 void dCharacterChangeSelectContents_c::dispNextConPicture(
     Icon_e iconNext, int side
 ) {
-    for (std::size_t pic = side; pic < std::size(mpaPictures); pic += 2) {
-        mpaPictures[pic]->SetVisible(false);
+    constexpr std::variant<PPane_e, PPaneEx_e> cCharaPane[][2] = {
+        {P_mar_00, P_mar_01},     {P_lui_00, P_lui_01},     {P_kinoY_00, P_kinoY_01},
+        {P_kinoB_00, P_kinoB_01}, {P_kco_00, P_kco_01},     {P_kcoU_00, P_kcoU_01},
+        {P_kinoO_00, P_kinoO_01}, {P_kinoL_00, P_kinoL_01},
+    };
+
+    mPPane.data()[std::to_underlying(PbuttonShadow_00) + side]->SetVisible(false);
+
+    for (const auto& v : cCharaPane) {
+        const auto& pane = v[side];
+        if (std::holds_alternative<PPane_e>(pane)) {
+            mPPane[std::get<PPane_e>(pane)]->SetVisible(false);
+        } else {
+            mPPaneEx[std::get<PPaneEx_e>(pane)]->SetVisible(false);
+        }
     }
-    for (std::size_t pic = side; pic < std::size(mpaMarioPictures); pic += 2) {
-        mpaMarioPictures[pic]->SetVisible(false);
-    }
-    for (std::size_t txt = side; txt < std::size(mpaTextBoxes); txt += 2) {
-        mpaTextBoxes[txt]->SetVisible(false);
-    }
+
+    mTPane.data()[std::to_underlying(T_zanki_01) + side]->SetVisible(false);
+    mTPane.data()[std::to_underlying(T_kakeru_00) + side]->SetVisible(false);
 
     PLAYER_TYPE_e type = dCharacterChangeSelectBase_c::getCharacterFromIcon(iconNext);
 
-    dGameCom::LayoutDispNumber(daPyMng_c::mRest[type], 2, mpaTextBoxes[side], false);
+    dGameCom::LayoutDispNumber(
+        daPyMng_c::mRest[type], 2, mTPane.data()[std::to_underlying(T_zanki_01) + side], false
+    );
 
-    int picIndex = slu::enum_array<int, PLAYER_TYPE_e>{
-        std::distance(mpaPictures, mpaMarioPictures), // Mario
-        2,                                            // Luigi
-        4,                                            // Blue Toad
-        6,                                            // Yellow Toad
-        0,                                            // Other
-    }[std::min(type, PLAYER_TYPE_e::TOADETTE)];
-
-    if (picIndex != 0) {
-        mpaPictures[picIndex + side]->SetVisible(true);
+    if (static_cast<std::size_t>(+type) < std::size(cCharaPane)) {
+        const auto& pane = cCharaPane[+type][side];
+        if (std::holds_alternative<PPane_e>(pane)) {
+            mPPane[std::get<PPane_e>(pane)]->SetVisible(true);
+        } else {
+            mPPaneEx[std::get<PPaneEx_e>(pane)]->SetVisible(true);
+        }
     }
 
     if (dCharacterChangeSelectBase_c::isLockedIcon(iconNext)) {
-        mpaPictures[0 + side]->SetVisible(true);
+        mPPane.data()[std::to_underlying(PbuttonShadow_00) + side]->SetVisible(true);
     }
 
-    mpaTextBoxes[side]->SetVisible(true);
-    mpaTextBoxes[2 + side]->SetVisible(true);
+    mTPane.data()[std::to_underlying(T_zanki_01) + side]->SetVisible(true);
+    mTPane.data()[std::to_underlying(T_kakeru_00) + side]->SetVisible(true);
 }
 
 [[nsmbw(0x80773840)]]

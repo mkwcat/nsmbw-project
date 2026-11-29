@@ -75,6 +75,9 @@ using bool_constant = integral_constant<bool, B>;
 using true_type     = bool_constant<true>;
 using false_type    = bool_constant<false>;
 
+template <class T>
+class reference_wrapper;
+
 // Primary type categories
 // ^^^^^^
 
@@ -232,6 +235,11 @@ __trait_identity(type_identity);
 __trait_expression(remove_cvref, __remove_cvref(T));
 __trait_expression(decay, __decay(T));
 
+__trait_identity(unwrap_reference);
+__trait_transform_expression(unwrap_reference, T, <reference_wrapper<T>>);
+
+__trait_expression(unwrap_ref_decay, unwrap_reference_t<std::decay_t<T>>);
+
 template <bool B, class T = void>
 struct enable_if {};
 
@@ -285,9 +293,6 @@ struct negation : bool_constant<!static_cast<bool>(B::value)> {};
 // Invoke method
 // ^^^^^^
 
-template <class T>
-class reference_wrapper;
-
 namespace __::type_traits {
 
 template <class>
@@ -309,7 +314,7 @@ static constexpr T&& forward(
     return static_cast<T&&>(t);
 }
 
-template <typename T>
+template <class T>
 add_rvalue_reference_t<T> declval() noexcept {
     static_assert(false, "declval not allowed in an evaluated context");
 }

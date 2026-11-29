@@ -13,6 +13,10 @@ set(DVD_FILES
     Info/Version.json
 
     Layout/charaChangeSelectContents/charaChangeSelectContents.arc/arc/blyt/characterChangeSelectContents_05.brlyt
+    Layout/charaChangeSelectContents/charaChangeSelectContents.arc/arc/timg/Im_plofileKinoL_00.tpl
+    Layout/charaChangeSelectContents/charaChangeSelectContents.arc/arc/timg/Im_plofileKinoO_00.tpl
+    Layout/charaChangeSelectContents/charaChangeSelectContents.arc/arc/timg/Im_plofileKinopico_00.tpl
+    Layout/charaChangeSelectContents/charaChangeSelectContents.arc/arc/timg/Im_plofileKinopicoU_00.tpl
     Layout/charaChangeSelectContents/charaChangeSelectContents.arc/arc/timg/Im_plofileMario_00.tpl
     Layout/continue/continue.arc/arc/anim/continue_05_colorRecover.brlan
     Layout/continue/continue.arc/arc/anim/continue_05_countContinue.brlan
