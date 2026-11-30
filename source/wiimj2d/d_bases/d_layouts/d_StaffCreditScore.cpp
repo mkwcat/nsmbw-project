@@ -27,76 +27,59 @@ bool dStaffCreditScore_c::createLayout() {
         return false;
     }
 
-    mLayout.build("staffCredit_00.brlyt", nullptr);
+    mLayout.build("staffCredit_00.brlyt");
 
-    using StringArray = const char*[];
-    using IntArray    = const int[];
+    constexpr const char* cAnimeRes[] = {
+        "staffCredit_00_inPlayerScore.brlan", "staffCredit_00_loopPlayerScore.brlan",
+        "staffCredit_00_inHighScore.brlan",   "staffCredit_00_winPlayer.brlan",
+        "staffCredit_00_newHighScore.brlan",
+    };
 
-    mLayout.AnimeResRegister(
-        StringArray{
-            "staffCredit_00_inPlayerScore.brlan",
-            "staffCredit_00_loopPlayerScore.brlan",
-            "staffCredit_00_inHighScore.brlan",
-            "staffCredit_00_winPlayer.brlan",
-            "staffCredit_00_newHighScore.brlan",
-        },
-        5
-    );
+    mLayout.AnimeResRegister(cAnimeRes);
 
-    mLayout.GroupRegister(
-        StringArray{
-            "A00_1P", "A01_2P", "A02_3P",    "A03_4P", "A04_5P",    "A05_6P", "A06_7P",
-            "A07_8P", "A00_1P", "A01_2P",    "A02_3P", "A03_4P",    "A04_5P", "A05_6P",
-            "A06_7P", "A07_8P", "B00_score", "A00_1P", "A01_2P",
-            "A03_4P", // Swapped to match character order
-            "A02_3P", // ^
-            "A04_5P", "A05_6P", "A06_7P",    "A07_8P", "B00_score",
-        },
-        IntArray{
-            0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4,
-        },
-        26
-    );
+    mLayout.GroupRegister({
+        {"A00_1P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A01_2P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A02_3P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A03_4P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A04_5P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A05_6P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A06_7P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A07_8P", cAnimeRes, "staffCredit_00_inPlayerScore.brlan"},
+        {"A00_1P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"A01_2P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"A02_3P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"A03_4P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"A04_5P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"A05_6P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"A06_7P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"A07_8P", cAnimeRes, "staffCredit_00_loopPlayerScore.brlan"},
+        {"B00_score", cAnimeRes, "staffCredit_00_inHighScore.brlan"},
+        {"A00_1P", cAnimeRes, "staffCredit_00_winPlayer.brlan"},
+        {"A01_2P", cAnimeRes, "staffCredit_00_winPlayer.brlan"},
+        {"A03_4P", cAnimeRes, "staffCredit_00_winPlayer.brlan"}, // Swapped to match character order
+        {"A02_3P", cAnimeRes, "staffCredit_00_winPlayer.brlan"}, // ^
+        {"A04_5P", cAnimeRes, "staffCredit_00_winPlayer.brlan"},
+        {"A05_6P", cAnimeRes, "staffCredit_00_winPlayer.brlan"},
+        {"A06_7P", cAnimeRes, "staffCredit_00_winPlayer.brlan"},
+        {"A07_8P", cAnimeRes, "staffCredit_00_winPlayer.brlan"},
+        {"B00_score", cAnimeRes, "staffCredit_00_newHighScore.brlan"},
+    });
 
     mpRootPane = mLayout.getRootPane();
 
-    mLayout.TPaneRegister(
-        mpTCoin, {
-                     "T_coin_00",
-                     "T_coin_01",
-                     "T_coin_03", // Swapped to match character order
-                     "T_coin_02", // ^
-                     "T_coin_05",
-                     "T_coin_06",
-                     "T_coin_07",
-                     "T_coin_08",
-                 }
-    );
+    mLayout.AutoPaneRegister(mTPanePlr);
 
-    mLayout.TPaneRegister(
-        &mpTCoin04, {
-                        "T_coin_04",
-                        "T_highScore_00",
-                    }
-    );
+    mLayout.AutoPaneRegister(mTPaneHighScore);
 
     MsgRes_c* msgRes = dMessage_c::getMesRes();
-    mpTHighScore->setMessage(msgRes, 0x131, 1, 0);
+    mTPaneHighScore[T_highScore_00]->setMessage(msgRes, 0x131, 1, 0);
 
-    mLayout.NPaneRegister(
-        mpNPlayer, {
-                       "N_mario_00",
-                       "N_luigi_00",
-                       "N_kinoY_00",
-                       "N_kinoB_00",
-                       "N_proportionL_00",
-                       "N_proportionR_00",
-                   }
-    );
+    mLayout.AutoPaneRegister(mNPane);
 
     // Reset winPlayerCount anims
-    for (int i = 0; i < PLAYER_COUNT; i++) {
-        mLayout.ReverseAnimeStartSetup(17 + i, false);
+    for (int i = 0; i < cTPanePlrCount; i++) {
+        mLayout.ReverseAnimeStartSetup(A00_1P_winPlayer + i);
     }
 
     return true;
@@ -106,13 +89,13 @@ bool dStaffCreditScore_c::createLayout() {
 void dStaffCreditScore_c::setCoinCount(
     int player
 ) {
-    int playerType = static_cast<int>(daPyMng_c::mPlayerType[player]);
-    dGameCom::LayoutDispNumber(mCoinNum[player], 3, mpTCoin[playerType], true);
+    auto type = +daPyMng_c::mPlayerType[player];
+    dGameCom::LayoutDispNumber(mCoinNum[player], 3, mTPanePlr.data()[type], true);
 }
 
 [[nsmbw(0x807AE1C0)]]
 void dStaffCreditScore_c::updateCoinCounts() {
-    for (int i = 0; i < PLAYER_COUNT; i++) {
+    for (int i = 0; i < cTPanePlrCount; i++) {
         if (mPrevCoinNum[i] != mCoinNum[i]) {
             mPrevCoinNum[i] = mCoinNum[i];
             setCoinCount(i);
@@ -125,7 +108,7 @@ void dStaffCreditScore_c::initializeState_OnStageWait() {
     mLayout.AllAnimeEndSetup();
     mpRootPane->SetVisible(false);
 
-    for (int i = 0; i < PLAYER_COUNT; i++) {
+    for (int i = 0; i < cTPanePlrCount; i++) {
         mCoinNum[i]     = 0;
         mPrevCoinNum[i] = -1; // Set to -1 so the coin counters can be set
     }
@@ -137,16 +120,16 @@ void dStaffCreditScore_c::initializeState_OnStageWait() {
 
 [[nsmbw(0x807AE300)]]
 void dStaffCreditScore_c::initializeState_OnStageAnimeEndWait() {
-    for (int i = 0; i < PLAYER_COUNT; i++) {
+    for (int i = 0; i < cTPanePlrCount; i++) {
         // Fixing a retail bug here:
         // The credits seems to have originally only included active players. Some leftover code
         // causes these animations to only play if mPlayerActive[i] is not false, however those are
         // never set to any value, they are ALWAYS false. As such, these appear animations for the
         // coin counters will never play in the retail game. How "fun"
-        mLayout.AnimeStartSetup(i, false);
+        mLayout.AnimeStartSetup(A00_1P_inPlayerScore + i);
     }
 
-    mLayout.AnimeStartSetup(16, false);
+    mLayout.AnimeStartSetup(B00_score_inHighScore);
     mpRootPane->SetVisible(true);
 }
 
@@ -156,7 +139,7 @@ void dStaffCreditScore_c::initializeState_HighScoreCheck() {
     mDoDemoLandPlayer = true;
 
     int winPlyID      = -1;
-    for (int i = 0; i < PLAYER_COUNT; i++) {
+    for (int i = 0; i < cTPanePlrCount; i++) {
         mIsWinPlayer[i] = false;
         if (mMaxCoinNum <= mCoinNum[i]) {
             mMaxCoinNum = mCoinNum[i];
@@ -166,12 +149,12 @@ void dStaffCreditScore_c::initializeState_HighScoreCheck() {
 
     mWinPlayerID = winPlyID;
     if (winPlyID > -1) {
-        for (int i = 0; i < PLAYER_COUNT; i++) {
+        for (int i = 0; i < cTPanePlrCount; i++) {
             if (mMaxCoinNum == mCoinNum[i]) {
                 mIsWinPlayer[i] = true;
                 if (mMaxCoinNum != 0) {
-                    int type = static_cast<int>(daPyMng_c::mPlayerType[i]);
-                    mLayout.AnimeStartSetup(17 + type, false);
+                    auto type = +daPyMng_c::mPlayerType[i];
+                    mLayout.AnimeStartSetup(A00_1P_winPlayer + type);
                 }
             }
         }
@@ -184,16 +167,16 @@ void dStaffCreditScore_c::initializeState_HighScoreCheck() {
 
 [[nsmbw(0x807AE750)]]
 void dStaffCreditScore_c::initializeState_HighScoreAnimeEndWait() {
-    if ((mWinPlayerID > -1) && (mMaxCoinNum != 0)) {
-        dGameCom::LayoutDispNumber(mHighScore, 3, mpTCoin04, true);
-        mLayout.AnimeStartSetup(25, false);
+    if (mWinPlayerID > -1 && mMaxCoinNum != 0) {
+        dGameCom::LayoutDispNumber(mHighScore, 3, mTPaneHighScore[T_coin_04], true);
+        mLayout.AnimeStartSetup(B00_score_newHighScore);
     }
 }
 
 [[nsmbw(0x807AE900)]]
 void dStaffCreditScore_c::initializeState_No1PlayerKiMe() {
     if (mWinPlayerID > -1) {
-        for (int i = 0; i < PLAYER_COUNT; i++) {
+        for (int i = 0; i < cTPanePlrCount; i++) {
             dAcPy_c* ply = daPyMng_c::getPlayer(i);
             if (mIsWinPlayer[i] && ply != nullptr) {
                 ply->UNDEF_80052290(2);
@@ -206,12 +189,13 @@ void dStaffCreditScore_c::initializeState_No1PlayerKiMe() {
 void dStaffCreditScore_c::executeState_No1PlayerKiMe() {
     bool delayEndWait = false;
     if (mWinPlayerID > -1) {
-        for (int i = 0; i < PLAYER_COUNT; i++) {
+        for (int i = 0; i < cTPanePlrCount; i++) {
             dAcPy_c* ply = daPyMng_c::getPlayer(i);
             if (mIsWinPlayer[i] && ply != nullptr) {
                 // Check if we're waiting on anims
                 if (ply->mPyMdlMng.mModel->mCurrentAnm != 0) {
                     delayEndWait = true;
+                    break;
                 }
             }
         }

@@ -3,6 +3,7 @@
 #include "d_base.h"
 #include "d_lytbase.h"
 #include "d_lyttextbox.h"
+#include "d_mj2d_game.h"
 #include "s_FStateFct.h"
 #include "s_State.h"
 #include "s_StateInterfaces.h"
@@ -10,6 +11,7 @@
 #include "s_StateMgr.h"
 #include <nw4r/lyt/pane.h>
 #include <nw4r/lyt/picture.h>
+#include <slu/enum.hpp>
 
 class dStaffCreditScore_c : public dBase_c {
     // Original size: 0x2B8
@@ -23,6 +25,78 @@ public:
 
     /* 0x807ADB00 */
     dStaffCreditScore_c();
+
+public:
+    // Constants
+    // ^^^^^^
+
+    enum class NPane_e {
+        N_proportionL_00,
+        N_proportionR_00,
+    };
+
+    enum class TPanePlr_e {
+        T_coin_00,
+        T_coin_01,
+        T_coin_03, // Swapped to match character order
+        T_coin_02, // ^
+#if PLAYER_COUNT > 4
+        T_coin_05,
+#endif
+#if PLAYER_COUNT > 5
+        T_coin_06,
+#endif
+#if PLAYER_COUNT > 6
+        T_coin_07,
+#endif
+#if PLAYER_COUNT > 7
+        T_coin_08,
+#endif
+    };
+
+    enum class TPaneHighScore_e {
+        T_coin_04,
+        T_highScore_00,
+    };
+
+    using enum NPane_e;
+    using enum TPanePlr_e;
+    using enum TPaneHighScore_e;
+
+    enum {
+        cNPaneCount          = slu::enum_count<NPane_e>(),
+        cTPanePlrCount       = slu::enum_count<TPanePlr_e>(),
+        cTPaneHighScoreCount = slu::enum_count<TPaneHighScore_e>(),
+    };
+
+    enum Group_e {
+        A00_1P_inPlayerScore,
+        A01_2P_inPlayerScore,
+        A02_3P_inPlayerScore,
+        A03_4P_inPlayerScore,
+        A04_5P_inPlayerScore,
+        A05_6P_inPlayerScore,
+        A06_7P_inPlayerScore,
+        A07_8P_inPlayerScore,
+        A00_1P_loopPlayerScore,
+        A01_2P_loopPlayerScore,
+        A02_3P_loopPlayerScore,
+        A03_4P_loopPlayerScore,
+        A04_5P_loopPlayerScore,
+        A05_6P_loopPlayerScore,
+        A06_7P_loopPlayerScore,
+        A07_8P_loopPlayerScore,
+        B00_score_inHighScore,
+        A00_1P_winPlayer,
+        A01_2P_winPlayer,
+        A03_4P_winPlayer, // Swapped to match character order
+        A02_3P_winPlayer, // ^
+        A04_5P_winPlayer,
+        A05_6P_winPlayer,
+        A06_7P_winPlayer,
+        A07_8P_winPlayer,
+        B00_score_newHighScore,
+    };
 
 public:
     // Instance Methods
@@ -42,45 +116,46 @@ public:
     // ^^^^^^
 
     /* 0x070 */ LytBase_c mLayout;
-    /* 0x208 */ sStateMgr_c<dStaffCreditScore_c, sStateMethodUsr_FI_c, sFStateFct_c, sStateIDChk_c>
-                                 mStateMgr;
+    /* 0x208 */
+    sStateMgr_c<dStaffCreditScore_c, sStateMethodUsr_FI_c, sFStateFct_c, sStateIDChk_c> mStateMgr;
 
+    //
     /* 0x244 */ nw4r::lyt::Pane* mpRootPane;
-    /* 0x248 */ LytTextBox_c*    REMOVED(mpTCoin)[4];
-    /* 0x258 */ LytTextBox_c*    mpTCoin04;
-    /* 0x25C */ LytTextBox_c*    mpTHighScore;
-    /* 0x260 */ nw4r::lyt::Pane* mpNPlayer[4]; // Unused
-    /* 0x270 */ nw4r::lyt::Pane* mpNProportionL;
-    /* 0x274 */ nw4r::lyt::Pane* mpNProportionR;
+    /* 0x248 */ LytTextBox_c*    REMOVED(mTCoin)[4];
+    /* 0x254 */ slu::array<LytTextBox_c*, cTPaneHighScoreCount, TPaneHighScore_e> mTPaneHighScore;
+    /* 0x260 */ nw4r::lyt::Pane*                                   REMOVED(mNPane)[4]; // Unused
+    /* 0x270 */ slu::array<nw4r::lyt::Pane*, cNPaneCount, NPane_e> mNPane;
 
-    /* 0x278 */ bool             mReady;
-    /* 0x279 */ bool             mIsVisible;
-    /* 0x27A */ bool             mPlayerActive[4]; // Partially unused
-    /* 0x27E */ bool             mDoHighScoreCheck;
-    /* 0x27F */ bool             mDoHighScoreAnime;
-    /* 0x280 */ bool             mIsPlayerKiMe;
-    /* 0x281 */ bool             REMOVED(mIsWinPlayer)[4];
-    /* 0x285 */ bool             mDoDemoLandPlayer;
-    /* 0x286 */ bool             mIsAllPlayerControl_maybe;
+    //
+    /* 0x278 */ bool mReady;
+    /* 0x279 */ bool mIsVisible;
+    /* 0x27A */ bool mPlayerActive[4]; // Partially unused
+    /* 0x27E */ bool mDoHighScoreCheck;
+    /* 0x27F */ bool mDoHighScoreAnime;
+    /* 0x280 */ bool mIsPlayerKiMe;
+    /* 0x281 */ bool REMOVED(mIsWinPlayer)[4];
+    /* 0x285 */ bool mDoDemoLandPlayer;
+    /* 0x286 */ bool mIsAllPlayerControl_maybe;
 
-    /* 0x288 */ int              REMOVED(mCoinNum)[4];
-    /* 0x298 */ int              REMOVED(mPrevCoinNum)[4];
-    /* 0x2A8 */ int              mInitialHighScore;
-    /* 0x2AC */ int              mHighScore;
-    /* 0x2B0 */ int              mMaxCoinNum;
-    /* 0x2B4 */ int              mWinPlayerID;
+    /* 0x288 */ int  REMOVED(mCoinNum)[4];
+    /* 0x298 */ int  REMOVED(mPrevCoinNum)[4];
+    /* 0x2A8 */ int  mInitialHighScore;
+    /* 0x2AC */ int  mHighScore;
+    /* 0x2B0 */ int  mMaxCoinNum;
+    /* 0x2B4 */ int  mWinPlayerID;
 
     OFFSET_ASSERT(0x2B8);
 
     // Instance Variables
     // ++++++
 
-    // New (added 0x68 bytes)
-    /* 0x2B8 */ LytTextBox_c* mpTCoin[8];
-    /* 0x2D8 */ int           mCoinNum[8];
-    /* 0x2F8 */ int           mPrevCoinNum[8];
-    /* 0x318 */ bool          mIsWinPlayer[8];
-    u8 FILL(0x070, 0x2B8);
+    /* 0x2B8 */ slu::array<LytTextBox_c*, cTPanePlrCount, TPanePlr_e> mTPanePlr;
+
+    //
+    /* 0x2D8 */ int  mCoinNum[cTPanePlrCount];
+    /* 0x2F8 */ int  mPrevCoinNum[cTPanePlrCount];
+    /* 0x318 */ bool mIsWinPlayer[cTPanePlrCount];
+    u8               FILL(0x070, 0x2B8);
 
 public:
     // State IDs

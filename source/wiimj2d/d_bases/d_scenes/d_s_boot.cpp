@@ -28,14 +28,12 @@ void dScBoot_c::executeState_WiiStrapFadeOut();
 
 [[nsmbw(0x8015D850)]]
 void dScBoot_c::executeState_ProcEnd() {
-    if (dDebugOpt::autoboot::title_demo != 0xFF &&
-        dDebugOpt::autoboot::title_demo < dDemoInfo::c_titleDemoStageCnt) {
+    if (dDebugOpt::autoboot::title_demo < dDemoInfo::c_titleDemoStageCnt) {
         dScStage_c::m_titleCount = +dDebugOpt::autoboot::title_demo - 1;
         return dScRestartCrsin_c::startTitle(1, false);
     }
 
-    if (dDebugOpt::autoboot::hint_movie_demo != 0xFF &&
-        dDebugOpt::autoboot::hint_movie_demo < dDemoInfo::c_otehonInfoCnt) {
+    if (dDebugOpt::autoboot::hint_movie_demo < dDemoInfo::c_otehonInfoCnt) {
         dScStage_c::m_titleCount = +dDebugOpt::autoboot::hint_movie_demo - 1;
         return dScRestartCrsin_c::reStartPeachCastle();
     }
@@ -44,38 +42,38 @@ void dScBoot_c::executeState_ProcEnd() {
         dRemoconMng_c::m_instance->setFirstConnect(dDebugOpt::autoboot::player_index);
     }
 
-    bool mUsedIndex[CHARACTER_COUNT] = {};
-    for (int ply = 0;
-         ply <
-         std::min(
-             dDebugOpt::autoboot::player_index + dDebugOpt::autoboot::num_players, PLAYER_COUNT
-         );
-         ply++) {
-        if (ply < dDebugOpt::autoboot::player_index) {
-            dInfo_c::m_instance->setPlyConnectStage(ply, dInfo_c::PlyConnectStage_e::OFF);
-            continue;
-        }
+    bool inUse[CHARACTER_COUNT] = {};
+    for (int ply = 0; ply < PLAYER_COUNT; ply++) {
         PLAYER_TYPE_e type = dDebugOpt::autoboot::player_type_order[ply];
-        if (+type >= std::size(mUsedIndex) || mUsedIndex[+type]) {
-            type = *std::find_if(
+        if (+type >= std::size(inUse) || inUse[+type]) {
+            const auto* foundType = std::find_if(
                 std::begin(dMj2dGame_c::scDefaultPlayerTypes),
-                std::end(dMj2dGame_c::scDefaultPlayerTypes), [&mUsedIndex](PLAYER_TYPE_e type) {
-                    return !mUsedIndex[+type];
+                std::end(dMj2dGame_c::scDefaultPlayerTypes), [&inUse](PLAYER_TYPE_e type) {
+                    return !inUse[+type];
                 }
             );
+            if (foundType != std::end(dMj2dGame_c::scDefaultPlayerTypes)) {
+                type = *foundType;
+            }
         }
-        mUsedIndex[+type]            = true;
-
+        inUse[+type]                 = true;
         daPyMng_c::mPlayerType[ply]  = type;
-        daPyMng_c::mPlayerEntry[ply] = 1;
         daPyMng_c::mPlayerMode[type] = dDebugOpt::autoboot::player_mode;
-        dInfo_c::m_instance->setPlyConnectStage(ply, dInfo_c::PlyConnectStage_e::ENTER);
         if (dDebugOpt::autoboot::in_star) {
             daPyMng_c::mCreateItem[type] |= PLAYER_CREATE_ITEM_e::STAR_POWER;
         }
         if (dDebugOpt::autoboot::on_yoshi) {
             daPyMng_c::mCreateItem[type] |= PLAYER_CREATE_ITEM_e::YOSHI;
         }
+
+        if (ply < dDebugOpt::autoboot::player_index ||
+            ply + dDebugOpt::autoboot::player_index >= dDebugOpt::autoboot::num_players) {
+            daPyMng_c::mPlayerEntry[0] = 0;
+            dInfo_c::m_instance->setPlyConnectStage(ply, dInfo_c::PlyConnectStage_e::OFF);
+            continue;
+        }
+
+        daPyMng_c::mPlayerEntry[ply] = 1;
     }
 
     if (dDebugOpt::autoboot::staffroll) {
@@ -89,7 +87,7 @@ void dScBoot_c::executeState_ProcEnd() {
     }
 
     if (dDebugOpt::autoboot::world != WORLD_e::COUNT && dDebugOpt::autoboot::area) {
-        __extension__ dInfo_c::m_instance->startGame(
+        dInfo_c::m_instance->startGame(
             dInfo_c::StartGameInfo_s{
                 .demoTime   = 0,
                 .otehonType = {},
