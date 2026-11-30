@@ -53,8 +53,8 @@ void dCharacterChangeSelectContents_c::dispNextConPicture(
     Icon_e iconNext, int side
 ) {
     constexpr std::variant<PPane_e, PPaneEx_e> cCharaPane[][2] = {
-        {P_mar_00, P_mar_01},     {P_lui_00, P_lui_01},     {P_kinoY_00, P_kinoY_01},
-        {P_kinoB_00, P_kinoB_01}, {P_kco_00, P_kco_01},     {P_kcoU_00, P_kcoU_01},
+        {P_mar_00, P_mar_01},     {P_lui_00, P_lui_01},     {P_kinoB_00, P_kinoB_01},
+        {P_kinoY_00, P_kinoY_01}, {P_kco_00, P_kco_01},     {P_kcoU_00, P_kcoU_01},
         {P_kinoO_00, P_kinoO_01}, {P_kinoL_00, P_kinoL_01},
     };
 
