@@ -2,6 +2,7 @@
 
 #include "d_base.h"
 #include "d_lytbase.h"
+#include "d_mj2d_game.h"
 #include "s_FStateFct.h"
 #include "s_State.h"
 #include "s_StateMethodUsr_FI.h"
@@ -24,28 +25,28 @@ public:
     // Constants and Types
     // ^^^^^^
 
-    struct Player_s {
-        /* 0x00 */ u8   mCollectionCoin;
+    struct RankInfo_s {
+        /* 0x00 */ u8            mCollectionCoin;
 
-        /* 0x04 */ u32  mScore;
-        /* 0x08 */ u32  mScoreBackup;
-        /* 0x0C */ u32  mCoin;
-        /* 0x10 */ u32  mCoinBackup;
-        /* 0x14 */ u32  mScoreCopy; // Unused
-        /* 0x18 */ u32  mRestNum;
-        /* 0x1C */ u32  mRestNumBackup;
+        /* 0x04 */ u32           mScore;
+        /* 0x08 */ u32           mScoreBackup;
+        /* 0x0C */ u32           mCoin;
+        /* 0x10 */ u32           mCoinBackup;
+        /* 0x14 */ u32           mScoreCopy; // Unused
+        /* 0x18 */ u32           mRestNum;
+        /* 0x1C */ u32           mRestNumBackup;
 
-        /* 0x20 */ u32  mRankNum;
-        /* 0x24 */ u32  mPlayerType;
+        /* 0x20 */ u32           mRankNum;
+        /* 0x24 */ PLAYER_TYPE_e mPlayerType;
 
-        /* 0x28 */ bool mPlayOutRankAnim; // Always set to 0, so the animation never plays
-        /* 0x29 */ bool mIsPlayerEntry;
-        /* 0x2A */ bool mCoinCountDone;
+        /* 0x28 */ bool          mPlayOutRankAnime; // Always set to 0, so the animation never plays
+        /* 0x29 */ bool          mIsPlayerEntry;
+        /* 0x2A */ bool          mCoinCountDone;
 
-        /* 0x2C */ f32  mCardTransY;
-        /* 0x30 */ u32  m_30;
-        /* 0x34 */ f32  m_34;
-        /* 0x38 */ f32  m_38;
+        /* 0x2C */ f32           mCardTransY;
+        /* 0x30 */ u32           m_30;
+        /* 0x34 */ f32           m_34;
+        /* 0x38 */ f32           m_38;
     };
 
     enum class PANE_LIST_e {
@@ -58,27 +59,36 @@ public:
     // Instance Methods
     // ^^^^^^
 
+    /* 0x807A4A40 */ void CollectionCoinVisibleSet(int playerNo);
+    /* 0x807A46D0 */ void RankInfoTextSet();
+    /* 0x807A4990 */ void RankSort();
+    /* 0x807A4C90 */ void RankUpdate(bool textUpdate);
+    /* 0x807A50C0 */ void EmptyRankRemove();
+
 public:
     // Instance Variables
     // ^^^^^^
 
     /* 0x070 */ LytBase_c mLayout;
 
-    u8 FILL(0x208, 0x6A8);
+    u8                    FILL(0x208, 0x6A8);
 
     /* 0x6A8 */ sStateMgr_c<
         dPointResultDateFile_c, sStateMethodUsr_FI_c, sFStateFct_c, sStateIDChk_c>
-        mStateMgr;
+                           mStateMgr;
 
-    u8 FILL(0x6E4, 0x7BC);
+    u8                     FILL(0x6E4, 0x7BC);
 
-    /* 0x7BC */ Player_s mPlayerData[4];
+    /* 0x7BC */ RankInfo_s mRankInfo[4];
 
-    u8 FILL(0x8AC, 0x8AF);
+    u8                     FILL(0x8AC, 0x8AD);
 
-    /* 0x8AF */ bool mIsRankChange;
+    /* 0x8AD */ bool       m0x8AD;
+    /* 0x8AE */ bool       m0x8AE;
+    /* 0x8AF */ bool       mIsRankChange;
+    /* 0x8B0 */ bool       m0x8B0;
 
-    u8 FILL(0x8B0, 0x8E0);
+    u8                     FILL(0x8B1, 0x8E0);
 
 public:
     // State IDs
