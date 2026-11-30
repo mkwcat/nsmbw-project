@@ -324,9 +324,9 @@ void dMj2dJson_c::unmarshalAvailableWorlds(
     u16 flag = 0;
 
     r.userError(!t.is_array_start());
-    while (auto value = r.number<pass>()) {
+    while (cJson::token_s value = r.number<pass>()) {
         r.userError(!isValidWorldNo(value.number - 1));
-        flag |= (1 << (value.number - 1));
+        flag |= 1 << (value.number - 1);
     }
     r.endArray();
 

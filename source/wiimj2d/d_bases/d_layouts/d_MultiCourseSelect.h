@@ -96,6 +96,10 @@ public:
             mStageNo   = STAGE_COUNT;
             mPlayCount = 0;
         }
+
+        StageNo_s getStageNo() const {
+            return {static_cast<WORLD_e>(mWorldNo), static_cast<STAGE_e>(mStageNo)};
+        }
     };
 
 public:
@@ -105,7 +109,7 @@ public:
     /* 0x807990D0 */
     bool createLayout();
 
-    /* 0x807990D0.x */
+    /* 0x807990D0 */
     bool createLayoutExtra();
 
     /* 0x80799730 */
@@ -114,13 +118,22 @@ public:
     /* 0x80799E80 */
     void setContentCourseNo(int index, int count);
 
+    /* 0x8079C3F0 */
+    void getCourseOrderNo(WORLD_e worldNo, STAGE_e courseNo, int index) const;
+
     /* 0x8079C410 */
-    void getContentCourseNo(u8* worldNo, u8* courseNo, int index);
+    void getContentCourseNo(WORLD_e* worldNo, STAGE_e* courseNo, int index);
 
     /* 0x80799DF0 */
-    void setFavoriteCourse(int worldNo, int courseNo, int playCount);
+    void setFavoriteCourse(WORLD_e worldNo, STAGE_e courseNo, int playCount);
 
-    PANE_LIST_e getPosPane(int playerCount, int player);
+public:
+    // Static Methods
+    // ++++++
+
+    static bool isAllowedCourseNo(WORLD_e worldNo, STAGE_e courseNo);
+
+    static PANE_LIST_e getPosPane(int playerCount, int player);
 
 public:
     // Instance Variables
@@ -138,38 +151,46 @@ public:
     /* 0x40C */ LytTextBox_c*       mpTextBoxes[7];
     /* 0x428 */ nw4r::lyt::Window*  mpWindowPanes[5];
 
-    u8 FILL(0x43C, 0x440);
+    /* 0x43C */ u8                  FILL(0x43C, 0x440);
 
-    /* 0x400 */ FavoriteCourse_s mFavorites[10];
+    /* 0x440 */ FavoriteCourse_s    mFavorites[10];
 
-    u8 FILL(0x4E0, 0x4F4);
+    /* 0x4E0 */ u8                  FILL(0x4E0, 0x4F4);
 
-    /* 0x4F4 */ int mCurrButton;
+    /* 0x4F4 */ int                 mCurrButton;
 
-    u8 FILL(0x4F8, 0x500);
+    /* 0x4F8 */ u8                  FILL(0x4F8, 0x500);
 
-    /* 0x500 */ int mCurrPage;
+    /* 0x500 */ int                 mCurrPage;
 
-    u8 FILL(0x504, 0x50F);
+    /* 0x504 */ u8                  FILL(0x504, 0x50F);
 
-    /* 0x50F */ bool mBeginCourse;
-    /* 0x510 */ bool mExitWindowActive;
+    /* 0x50F */ bool                mBeginCourse;
+    /* 0x510 */ bool                mExitWindowActive;
 
-    u8 FILL(0x511, 0x524);
+    /* 0x511 */ u8                  FILL(0x511, 0x524);
 
-    // New (added 0xD0 bytes)
-    /* 0x524 */ nw4r::lyt::Pane* mpNPBase[PLAYER_COUNT];
-    /* 0x544 */ nw4r::lyt::Pane* mpNPos1P;
-    /* 0x548 */ nw4r::lyt::Pane* mpNPos2P[2];
-    /* 0x550 */ nw4r::lyt::Pane* mpNPos3P[3];
-    /* 0x55C */ nw4r::lyt::Pane* mpNPos4P[4];
-    /* 0x56C */ nw4r::lyt::Pane* mpNPos5P[5];
-    /* 0x580 */ nw4r::lyt::Pane* mpNPos6P[6];
-    /* 0x598 */ nw4r::lyt::Pane* mpNPos7P[7];
-    /* 0x5B4 */ nw4r::lyt::Pane* mpNPos8P[8];
-    /* 0x5D4 */ LytTextBox_c*    mpTRankStar[8];
+    OFFSET_ASSERT(0x524);
 
-    u8 FILL(0x070, 0x524);
+    // Instance Variables
+    // ++++++
+
+    nw4r::lyt::Pane* mpNPBase[8];
+    nw4r::lyt::Pane* mpNPos1P;
+    nw4r::lyt::Pane* mpNPos2P[2];
+    nw4r::lyt::Pane* mpNPos3P[3];
+    nw4r::lyt::Pane* mpNPos4P[4];
+    nw4r::lyt::Pane* mpNPos5P[5];
+    nw4r::lyt::Pane* mpNPos6P[6];
+    nw4r::lyt::Pane* mpNPos7P[7];
+    nw4r::lyt::Pane* mpNPos8P[8];
+    LytTextBox_c*    mpTRankStar[8];
+
+public:
+    // Static Variables
+    // ^^^^^^
+
+    /* 0x8093517C */ static STAGE_e scCourseOrder[9][10];
 
 public:
     // State IDs

@@ -11,11 +11,11 @@
 
 [[nsmbw(0x8091AC10)]]
 void dScMulti_c::executeState_SelectCourse() {
-    if (mpCourseSelect->mExitWindowActive == false) {
+    if (!mpCourseSelect->mExitWindowActive) {
         if (mpCourseSelect->mBeginCourse) {
-            u8 worldNum = 0;
-            u8 levelNum = 0;
-            mpCourseSelect->getContentCourseNo(&worldNum, &levelNum, mpCourseSelect->mCurrButton);
+            WORLD_e world  = WORLD_e::COUNT;
+            STAGE_e course = STAGE_e::COUNT;
+            mpCourseSelect->getContentCourseNo(&world, &course, mpCourseSelect->mCurrButton);
 
             // Prepare the course
             dInfo_c::StartGameInfo_s startInfo;
@@ -23,8 +23,7 @@ void dScMulti_c::executeState_SelectCourse() {
             startInfo.isDemo     = false;
             startInfo.courseNo   = 0;
             startInfo.nextGotoNo = 0xFF;
-            startInfo.stage1     = {static_cast<WORLD_e>(worldNum), static_cast<STAGE_e>(levelNum)};
-            startInfo.stage2     = startInfo.stage1;
+            startInfo.stage2 = startInfo.stage1 = {world, course};
 
             // Setup active players
             for (int i = 0; i < PLAYER_COUNT; i++) {

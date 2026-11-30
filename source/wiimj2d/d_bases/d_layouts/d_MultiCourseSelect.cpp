@@ -10,6 +10,7 @@
 #include "d_mj2d_game.h"
 #include "d_mj2d_header.h"
 #include "d_save_manager.h"
+#include <algorithm>
 
 [[nsmbw(0x80798920)]]
 dMultiCourseSelect_c* dMultiCourseSelect_c_classInit() {
@@ -70,8 +71,8 @@ bool dMultiCourseSelect_c::createLayoutExtra() {
         }
     );
 
-    for (int i = 0; i < PLAYER_COUNT; i++) {
-        mpNPBase[i]->SetVisible(!!(dInfo_c::mGameFlag & dInfo_c::GameFlag_e::COIN_BATTLE));
+    for (auto& base : mpNPBase) {
+        base->SetVisible(dInfo_c::isGameFlag(dInfo_c::GameFlag_e::COIN_BATTLE));
     }
 
     return true;
@@ -194,121 +195,94 @@ void dMultiCourseSelect_c::initializeState_DispWait() {
     mLayout.LoopAnimeStartSetup(30);    // LOOP_BG
 
     // Backup player types
-    PLAYER_TYPE_e plyTypeBackup[PLAYER_COUNT] = {};
-    for (int i = 0; i < PLAYER_COUNT; i++) {
-        plyTypeBackup[i] = daPyMng_c::mPlayerType[i];
-    }
+    slu::array plyTypeBackup = daPyMng_c::mPlayerType;
 
     // Refresh save data
-    dSaveMng_c*  saveMng = dSaveMng_c::m_instance;
-    u8           slot    = saveMng->mData.mHeader.getSelectFileNo();
-    dMj2dGame_c* save    = saveMng->getSaveGame(slot);
-    save->initialize();
+    auto* saveMng            = dSaveMng_c::m_instance;
+    u8    slot               = saveMng->mData.mHeader.getSelectFileNo();
+    saveMng->getSaveGame(slot)->initialize();
     saveMng->initLoadGame(slot);
 
-    // Restore them
-    for (int i = 0; i < PLAYER_COUNT; i++) {
-        daPyMng_c::mPlayerType[i] = plyTypeBackup[i];
-    }
+    // Restore player types
+    daPyMng_c::mPlayerType = plyTypeBackup;
 
     // Init favorites (dummy data that tells them to be invisible)
-    for (int i = 0; i < 10; i++) {
-        mFavorites[i].initialize();
+    for (auto& favorite : mFavorites) {
+        favorite.initialize();
     }
 
-    dInfo_c* info = dInfo_c::m_instance;
-    mCurrPage     = info->mMultiCurrPage;
-    mCurrButton   = info->mMultiCurrButton;
+    auto* info  = dInfo_c::m_instance;
+    mCurrPage   = info->mMultiCurrPage;
+    mCurrButton = info->mMultiCurrButton;
 
     // Populate favorites
     int           playCount;
     dMj2dHeader_c saveHeader = dSaveMng_c::m_instance->mData.mHeader;
-    for (int i = 0; i < 9; i++) {
-        for (int j = 0; j < 38; j++) {
-            if (!(info->mGameFlag & dInfo_c::GameFlag_e::FREE_FOR_ALL)) {
-                playCount = saveHeader.getPlayCountCoinBattle(
-                    static_cast<WORLD_e>(i), static_cast<STAGE_e>(j)
-                );
+    for (int w = 0; w < 9; w++) {
+        for (int s = 0; s < 38; s++) {
+            auto world = static_cast<WORLD_e>(w);
+            auto stage = static_cast<STAGE_e>(s);
+            if (dInfo_c::isGameFlag(dInfo_c::GameFlag_e::COIN_BATTLE)) {
+                playCount = saveHeader.getPlayCountCoinBattle(world, stage);
             } else {
-                playCount = saveHeader.getPlayCountFreeMode(
-                    static_cast<WORLD_e>(i), static_cast<STAGE_e>(j)
-                );
+                playCount = saveHeader.getPlayCountFreeMode(world, stage);
             }
 
-            if (playCount != 0) {
-                dMultiCourseSelect_c::setFavoriteCourse(i, j, playCount);
+            if (playCount == 0) {
+                continue;
             }
+
+            // Ensure that it's a valid course, especially because a bug in a previous version
+            // caused invalid courses to saved
+            if (!isAllowedCourseNo(world, stage)) {
+                // Clear it in the save data
+                if (dInfo_c::isGameFlag(dInfo_c::GameFlag_e::COIN_BATTLE)) {
+                    saveHeader.setPlayCountCoinBattle(world, stage, 0);
+                } else {
+                    saveHeader.setPlayCountFreeMode(world, stage, 0);
+                }
+                continue;
+            }
+
+            dMultiCourseSelect_c::setFavoriteCourse(world, stage, playCount);
         }
     }
 
-    int                    world;
-    int                    level;
-    dInfo_c::MultiCourse_s backupFavs[10] = {};
-    if (!(info->mGameFlag & dInfo_c::GameFlag_e::COIN_BATTLE)) {
-        world = info->mFreeCourse[mCurrPage][mCurrButton].mWorld;
-        level = info->mFreeCourse[mCurrPage][mCurrButton].mLevel;
+    bool      isCoin = dInfo_c::isGameFlag(dInfo_c::GameFlag_e::COIN_BATTLE);
+    StageNo_s stage =
+        (!isCoin ? info->mFreeCourse : info->mCoinCourse)[mCurrPage][mCurrButton].mStage;
+    dInfo_c::MultiCourse_s(&infoFavorites)[10] =
+        !isCoin ? info->mFreeFavorite : info->mCoinFavorite;
 
-        for (int i = 0; i < 10; i++) {
-            backupFavs[i].mWorld               = info->mFreeFavorite[i].mWorld;
-            backupFavs[i].mLevel               = info->mFreeFavorite[i].mLevel;
-            backupFavs[i].mClearState          = info->mFreeFavorite[i].mClearState;
-
-            info->mFreeFavorite[i].mWorld      = WORLD_COUNT;
-            info->mFreeFavorite[i].mLevel      = STAGE_COUNT;
-            info->mFreeFavorite[i].mClearState = dInfo_c::MultiClearState_e::NONE;
-        }
-    } else {
-        world = info->mCoinCourse[mCurrPage][mCurrButton].mWorld;
-        level = info->mCoinCourse[mCurrPage][mCurrButton].mLevel;
-
-        for (int i = 0; i < 10; i++) {
-            backupFavs[i].mWorld               = info->mCoinFavorite[i].mWorld;
-            backupFavs[i].mLevel               = info->mCoinFavorite[i].mLevel;
-            backupFavs[i].mClearState          = info->mCoinFavorite[i].mClearState;
-
-            info->mCoinFavorite[i].mWorld      = WORLD_COUNT;
-            info->mCoinFavorite[i].mLevel      = STAGE_COUNT;
-            info->mCoinFavorite[i].mClearState = dInfo_c::MultiClearState_e::NONE;
-        }
+    std::array backupFavorites = std::to_array(infoFavorites);
+    for (auto& favorite : infoFavorites) {
+        favorite = {{WORLD_e::COUNT, STAGE_e::COUNT}, dInfo_c::MultiClearState_e::NONE};
     }
 
     // If returning from a favorited course, select the one we played
     if (mCurrPage == 10) {
-        for (int i = 0; i < 10; i++) {
-            if (world == mFavorites[i].mWorldNo && level == mFavorites[i].mStageNo) {
-                mCurrButton = i;
+        for (auto& favorite : mFavorites) {
+            if (favorite.mWorldNo == +stage.world && favorite.mStageNo == +stage.stage) {
+                mCurrButton = std::distance(std::begin(mFavorites), &favorite);
             }
         }
     }
 
-    for (int i = 0; i < 10; i++) {
-        world                     = mFavorites[i].mWorldNo;
-        level                     = mFavorites[i].mStageNo;
-        mFavorites[i].mClearState = 0;
-
-        for (int j = 0; j < 10; j++) {
-            if (world == backupFavs[j].mWorld && level == backupFavs[j].mLevel) {
-                mFavorites[i].mClearState = static_cast<int>(backupFavs[j].mClearState);
+    for (auto& favorite : mFavorites) {
+        favorite.mClearState = 0;
+        for (auto& backupFav : backupFavorites) {
+            if (favorite.mWorldNo == +backupFav.mStage.world &&
+                favorite.mStageNo == +backupFav.mStage.stage) {
+                favorite.mClearState = std::to_underlying(backupFav.mClearState);
             }
         }
     }
 
-    for (int i = 0; i < 10; i++) {
-        world          = mFavorites[i].mWorldNo;
-        level          = mFavorites[i].mStageNo;
-        int clearState = mFavorites[i].mClearState;
-
-        if (!(dInfo_c::mGameFlag & dInfo_c::GameFlag_e::COIN_BATTLE)) {
-            info->mFreeCourse[0][i].mWorld = world;
-            info->mFreeCourse[0][i].mLevel = level;
-            info->mFreeCourse[0][i].mClearState =
-                static_cast<dInfo_c::MultiClearState_e>(clearState);
-        } else {
-            info->mCoinCourse[0][i].mWorld = world;
-            info->mCoinCourse[0][i].mLevel = level;
-            info->mCoinCourse[0][i].mClearState =
-                static_cast<dInfo_c::MultiClearState_e>(clearState);
-        }
+    for (std::size_t i = 0; i < std::size(infoFavorites); i++) {
+        infoFavorites[i] = {
+            mFavorites[i].getStageNo(),
+            static_cast<dInfo_c::MultiClearState_e>(mFavorites[i].mClearState)
+        };
     }
 
     setContentCourseNo(0, 0x14);
@@ -333,11 +307,24 @@ void dMultiCourseSelect_c::finalizeState_DispWait() {
     setContentCourseNo(0, 0x14);
 }
 
+[[nsmbw_data(0x8093517C)]]
+STAGE_e dMultiCourseSelect_c::scCourseOrder[9][10]{};
+
 [[nsmbw(0x80799E80)]]
 void dMultiCourseSelect_c::setContentCourseNo(int index, int count);
 
+bool dMultiCourseSelect_c::isAllowedCourseNo(
+    WORLD_e worldNo, STAGE_e courseNo
+) {
+    STAGE_e(&order)[10] = scCourseOrder[+worldNo];
+    return std::find(std::begin(order), std::end(order), courseNo) != std::end(order);
+}
+
+[[nsmbw(0x8079C3F0)]]
+void dMultiCourseSelect_c::getCourseOrderNo(WORLD_e worldNo, STAGE_e courseNo, int index) const;
+
 [[nsmbw(0x8079C410)]]
-void dMultiCourseSelect_c::getContentCourseNo(u8* worldNo, u8* courseNo, int index);
+void dMultiCourseSelect_c::getContentCourseNo(WORLD_e* worldNo, STAGE_e* courseNo, int index);
 
 [[nsmbw(0x80799DF0)]]
-void dMultiCourseSelect_c::setFavoriteCourse(int worldNo, int courseNo, int playCount);
+void dMultiCourseSelect_c::setFavoriteCourse(WORLD_e worldNo, STAGE_e courseNo, int playCount);

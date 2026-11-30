@@ -80,15 +80,15 @@ void dPointResultDateFile_c::executeState_StarOnStage() {
     dInfo_c* info            = dInfo_c::m_instance;
     int      firstPlaceCount = 0;
 
-    for (int i = 0; i < 4; i++) {
-        if (mRankInfo[i].mRankNum == 0) {
+    for (auto& rank : mRankInfo) {
+        if (rank.mRankNum == 0) {
             firstPlaceCount++;
         }
     }
 
-    for (int i = 0; i < 4; i++) {
-        if (mRankInfo[i].mRankNum == 0 && mRankInfo[i].mIsPlayerEntry) {
-            int playerType                   = +mRankInfo[i].mPlayerType;
+    for (auto& rank : mRankInfo) {
+        if (rank.mRankNum == 0 && rank.mIsPlayerEntry) {
+            int playerType                   = +rank.mPlayerType;
 
             info->mCoinBattleWin[playerType] = std::min(info->mCoinBattleWin[playerType] + 1, 999);
 

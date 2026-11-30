@@ -107,10 +107,14 @@ public:
     struct MultiCourse_s {
         SIZE_ASSERT(0x8);
 
-        /* 0x00 */ u8                mWorld;
-        /* 0x01 */ u8                mLevel;
+        /* 0x00 */ StageNo_s         mStage;
 
         /* 0x04 */ MultiClearState_e mClearState;
+
+        void reset() {
+            mStage      = {WORLD_e::COUNT, STAGE_e::COUNT};
+            mClearState = MultiClearState_e::NONE;
+        }
     };
 
     static constexpr u32 ORIGINAL_SIZE = 0xB5C;

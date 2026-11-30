@@ -103,13 +103,8 @@ void dInfo_c::initMultiMode() {
 
     // Reset favorited slots
     for (int i = 0; i < 10; i++) {
-        mCoinFavorite[i].mWorld      = 10;
-        mCoinFavorite[i].mLevel      = 42;
-        mCoinFavorite[i].mClearState = MultiClearState_e::NONE;
-
-        mFreeFavorite[i].mWorld      = 10;
-        mFreeFavorite[i].mLevel      = 42;
-        mFreeFavorite[i].mClearState = MultiClearState_e::NONE;
+        mCoinFavorite[i].reset();
+        mFreeFavorite[i].reset();
     }
 }
 
