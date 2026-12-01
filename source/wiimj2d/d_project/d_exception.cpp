@@ -29,7 +29,7 @@ bool dException_c::callback(
     nw4r::db::ConsoleHandle console, [[maybe_unused]] void* userdata
 ) {
     // Suspend all excepted threads
-    OSThreadQueue* threads = reinterpret_cast<OSThreadQueue*>(0x800000DC);
+    auto* threads = reinterpret_cast<OSThreadQueue*>(0x800000DC);
     for (OSThread* thread = threads->head; thread != nullptr; thread = thread->nextActive) {
         if (thread->context.state & 2) {
             OSSuspendThread(thread);
@@ -56,7 +56,8 @@ void dException_c::dumpFile(
     OSCalendarTime calendar;
     OSTicksToCalendarTime(time, &calendar);
 
-    const char *name = nullptr, *version = nullptr;
+    const char* name    = nullptr;
+    const char* version = nullptr;
     if (dProject_c::initialized()) {
         name    = dProject_c::instance().getName();
         version = dProject_c::instance().getVersion();
@@ -65,7 +66,7 @@ void dException_c::dumpFile(
     char fileName[64];
     if (int len = std::snprintf(
             fileName, std::size(fileName), "%s/crash-%04ld-%02ld-%02ld_%02ld.%02ld.%02ld.txt",
-            homeDir, calendar.year, calendar.month, calendar.mday, calendar.hour, calendar.min,
+            homeDir, calendar.year, calendar.month + 1, calendar.mday, calendar.hour, calendar.min,
             calendar.sec
         );
         len < 0 || len >= 64) {
@@ -150,7 +151,7 @@ void dException_c::dumpFile(
         );
 
         const char* stateName = nullptr;
-        switch (thread->state) {
+        switch (static_cast<OSThreadState>(thread->state)) {
         case OS_THREAD_STATE_EXITED:
             stateName = "EXITED";
             break;
