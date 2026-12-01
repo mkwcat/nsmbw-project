@@ -8,6 +8,7 @@
 #include "d_profile.h"
 #include <cassert>
 #include <cstring>
+#include <inplace_vector>
 #include <string_view>
 #include <type_traits>
 #include <utility>
@@ -304,13 +305,13 @@ public:
         ::__builtin_dump_struct(obj, dumpAnalyze, *this);
     }
 
-    std::size_t mPosStrings      = 0;
+    std::size_t mPosStrings       = 0;
     char        mStrings[0x20000] = {};
-    std::size_t mPosTokens       = 0;
+    std::size_t mPosTokens        = 0;
     u8          mTokens[0x20000]  = {};
-    std::size_t mPosOffsets      = 0;
-    const void* mOffsets[0x8000] = {};
-    int         mSkipDepth       = 0;
+    std::size_t mPosOffsets       = 0;
+    const void* mOffsets[0x8000]  = {};
+    int         mSkipDepth        = 0;
 };
 
 struct Structure_s {
@@ -435,9 +436,9 @@ void dumpStructure(
 
     while (true) {
         // Required info on every token
-        const u8                  tokenByte = *t++;
-        const Analysis_c::Token_e token     = static_cast<Analysis_c::Token_e>(tokenByte >> 5);
-        const Analysis_c::Size_e  size      = static_cast<Analysis_c::Size_e>((tokenByte >> 3) & 3);
+        const u8   tokenByte = *t++;
+        const auto token     = static_cast<Analysis_c::Token_e>(tokenByte >> 5);
+        const auto size      = static_cast<Analysis_c::Size_e>((tokenByte >> 3) & 3);
 
         // Flags about this token
         const bool hasValue =
@@ -603,9 +604,26 @@ void dump(
 void dumpAll(
     std::FILE* out
 ) {
+    std::inplace_vector<const fBase_c*, 1024> bases;
+
     for (const fBase_c* base = fManager_c::getNextBase(); base != nullptr;
          base                = fManager_c::getNextBase(base)) {
-        dump(out, static_cast<const dBase_c*>(base));
+        if (!bases.try_emplace_back(base)) {
+            // We ran out of space in the vector so we will just dump it out of order
+            for (const fBase_c* base = fManager_c::getNextBase(); base != nullptr;
+                 base                = fManager_c::getNextBase(base)) {
+                dump(out, static_cast<const dBase_c*>(base));
+            }
+            return;
+        }
+    }
+
+    if (bases.size() != 0) {
+        // Sort by pointer
+        std::sort(bases.begin(), bases.end());
+        for (const fBase_c* base : bases) {
+            dump(out, static_cast<const dBase_c*>(base));
+        }
     }
 }
 

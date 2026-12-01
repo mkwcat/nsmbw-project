@@ -1,8 +1,11 @@
 #pragma once
 
+#include <concepts>
 #include <functional>
+#include <memory>
 #include <new>
 #include <optional>
+#include <slu/concepts.hpp>
 #include <utility>
 
 namespace std {
@@ -14,7 +17,7 @@ public:
     ) noexcept {}
 };
 
-constexpr nullopt_t nullopt{0};
+constexpr std::nullopt_t nullopt{0};
 
 template <class T>
 class optional {
@@ -24,34 +27,84 @@ public:
 
     using value_type = T;
 
+private:
+    enum : bool {
+        is_ref  = std::is_reference_v<T>,
+        is_bool = std::is_same_v<std::remove_cvref_t<T>, bool>,
+    };
+
+    using reference       = std::conditional_t<is_ref, T, T&>;
+    using const_reference = std::conditional_t<is_ref, T, const T&>;
+
+    using pointer         = std::remove_reference_t<reference>*;
+    using const_pointer   = std::remove_reference_t<const_reference>*;
+
+private:
+    // Internal Implementation Methods
+    // ++++++
+
+    pointer ptr() {
+        if constexpr (is_ref) {
+            return m_storage.m_object;
+        } else {
+            return m_pointer;
+        }
+    }
+
+    const_pointer ptr() const {
+        if constexpr (is_ref) {
+            return m_storage.m_object;
+        } else {
+            return m_pointer;
+        }
+    }
+
+    void set_ptr() {
+        if constexpr (!is_ref) {
+            m_pointer = &m_storage.m_object;
+        }
+    }
+
 public:
     // Structors
     // ^^^^^^
 
-    constexpr optional() noexcept
-        : m_pointer(nullptr) {}
+    constexpr optional() noexcept {}
 
     constexpr optional(
-        nullopt_t
-    ) noexcept
-        : m_pointer(nullptr) {}
-
-    constexpr optional(
-        const value_type& value
-    ) noexcept
-        : m_pointer(new (m_storage) value_type(value)) {}
+        std::nullopt_t
+    ) noexcept {}
 
     constexpr optional(
         const optional& other
-    ) noexcept {
+    ) noexcept
+        requires std::copy_constructible<T>
+    {
         if (other.has_value()) {
-            m_pointer = new (m_storage) value_type(*other);
+            new (&m_storage) storage(make_object{}, other.value());
+            set_ptr();
         }
     }
 
+    template <class U = std::remove_cv_t<T>>
+    constexpr optional(
+        U&& value
+    )
+        requires(
+            std::is_constructible_v<T, U &&> &&
+            !std::is_same_v<std::remove_cvref_t<U>, std::in_place_t> &&
+            !std::is_same_v<std::remove_cvref_t<U>, optional> &&
+            (!is_bool || !slu::concepts::same_templated_type<std::remove_cvref_t<U>, std::optional>)
+        )
+        : m_storage(make_object{}, std::forward<U>(value)) {
+        set_ptr();
+    }
+
     constexpr ~optional() noexcept {
-        if (m_pointer) {
-            m_pointer->~value_type();
+        if constexpr (!is_ref) {
+            if (m_pointer) {
+                m_pointer->~T();
+            }
         }
     }
 
@@ -59,58 +112,54 @@ public:
     // Instance Methods
     // ^^^^^^
 
-    constexpr bool has_value() const noexcept { return m_pointer != nullptr; }
+    constexpr bool has_value() const noexcept { return ptr() != nullptr; }
 
-    constexpr value_type& value() & { return *m_pointer; }
+    constexpr T& value() & { return *ptr(); }
 
-    constexpr const value_type& value() const& { return *m_pointer; }
+    constexpr const T& value() const& { return *ptr(); }
 
-    constexpr value_type&& value() && { return std::move(*m_pointer); }
+    constexpr T&& value() && { return std::move(*ptr()); }
 
-    constexpr const value_type&& value() const&& { return std::move(*m_pointer); }
+    constexpr const T&& value() const&& { return std::move(*ptr()); }
 
     template <class F>
     constexpr auto transform(
         F&& f
-    ) & -> optional<remove_cv_t<invoke_result_t<F, T&>>> {
+    ) & -> std::optional<std::remove_cv_t<std::invoke_result_t<F, T&>>> {
         if (has_value()) {
-            return invoke(forward<F>(f), **this);
-        } else {
-            return nullopt;
+            return std::invoke(std::forward<F>(f), **this);
         }
+        return std::nullopt;
     }
 
     template <class F>
     constexpr auto transform(
         F&& f
-    ) const& -> optional<remove_cv_t<invoke_result_t<F, const T&>>> {
+    ) const& -> std::optional<std::remove_cv_t<std::invoke_result_t<F, const T&>>> {
         if (has_value()) {
-            return invoke(forward<F>(f), **this);
-        } else {
-            return nullopt;
+            return std::invoke(std::forward<F>(f), **this);
         }
+        return std::nullopt;
     }
 
     template <class F>
     constexpr auto transform(
         F&& f
-    ) && -> optional<remove_cv_t<invoke_result_t<F, T>>> {
+    ) && -> std::optional<std::remove_cv_t<std::invoke_result_t<F, T>>> {
         if (has_value()) {
-            return invoke(forward<F>(f), move(**this));
-        } else {
-            return nullopt;
+            return std::invoke(std::forward<F>(f), std::move(**this));
         }
+        return std::nullopt;
     }
 
     template <class F>
     constexpr auto transform(
         F&& f
-    ) const&& -> optional<remove_cv_t<invoke_result_t<F, const T>>> {
+    ) const&& -> std::optional<std::remove_cv_t<std::invoke_result_t<F, const T>>> {
         if (has_value()) {
-            return invoke(forward<F>(f), move(**this));
-        } else {
-            return nullopt;
+            return std::invoke(std::forward<F>(f), std::move(**this));
         }
+        return std::nullopt;
     }
 
 public:
@@ -119,16 +168,49 @@ public:
 
     constexpr explicit operator bool() const noexcept { return has_value(); }
 
-    constexpr const value_type& operator*() const noexcept { return *m_pointer; }
+    constexpr const T& operator*() const noexcept { return *ptr(); }
 
-    constexpr value_type& operator*() noexcept { return *m_pointer; }
+    constexpr T& operator*() noexcept { return *ptr(); }
 
-public:
-    // Instance Variables
-    // ^^^^^^
+private:
+    // Internal Instance Variables
+    // ++++++
 
-    alignas(value_type) unsigned char m_storage[sizeof(value_type)];
-    value_type* m_pointer = nullptr;
+    struct make_object {};
+
+    template <bool = is_ref>
+    union storage {
+        std::nullopt_t m_nullopt;
+        T              m_object;
+
+        constexpr storage()
+            : m_nullopt{0} {}
+
+        template <class... Args>
+        constexpr storage(
+            make_object c, Args&&... args
+        )
+            : m_object(std::forward<Args>(args)...) {}
+    };
+
+    template <>
+    union storage<true> {
+        std::remove_reference_t<T>* m_object;
+
+        constexpr storage()
+            : m_object(nullptr) {}
+
+        template <class U>
+        constexpr storage(
+            make_object c, U&& ref
+        )
+            requires(std::is_constructible_v<T, U>)
+            : m_object(std::addressof(ref)) {}
+    };
+
+    storage<> m_storage;
+    [[no_unique_address]]
+    std::conditional_t<is_ref, make_object, std::remove_reference_t<T>*> m_pointer{};
 };
 
 } // namespace std

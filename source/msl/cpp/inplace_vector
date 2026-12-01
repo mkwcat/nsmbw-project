@@ -392,7 +392,7 @@ public:
     constexpr optional<reference> try_emplace_back(
         Args&&... args
     ) {
-        if (m_size < N) {
+        if (m_size >= N) {
             return nullopt;
         }
         size_type index = m_size++;
@@ -404,7 +404,7 @@ public:
     constexpr optional<reference> try_push_back(
         const T& value
     ) {
-        if (m_size < N) {
+        if (m_size >= N) {
             return nullopt;
         }
         size_type index = m_size++;
@@ -416,7 +416,7 @@ public:
     constexpr optional<reference> try_push_back(
         T&& value
     ) {
-        if (m_size < N) {
+        if (m_size >= N) {
             return nullopt;
         }
         size_type index = m_size++;
