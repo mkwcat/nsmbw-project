@@ -9,8 +9,15 @@ class sStateIDIf_c {
 public:
     constexpr sStateIDIf_c() {}
 
+    constexpr ~sStateIDIf_c() = default;
+
     /* VT+0x08 */
-    virtual ~sStateIDIf_c() {}
+    virtual void* REMOVED(__dt)(int r) {
+        if (r > 0) {
+            operator delete(this);
+        }
+        return this;
+    }
 
     /**
      * VT+0x0C
@@ -26,13 +33,13 @@ public:
 
     /**
      * VT+0x14
-     * Overloaded equality operator, using ::isEqual.
+     * Overloaded equality operator, using isEqual.
      */
     virtual bool operator==(const sStateIDIf_c& other) const ABSTRACT;
 
     /**
      * VT+0x18
-     * Overloaded inequality operator, using ::isEqual.
+     * Overloaded inequality operator, using isEqual.
      */
     virtual bool operator!=(const sStateIDIf_c& other) const ABSTRACT;
 

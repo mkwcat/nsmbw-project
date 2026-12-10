@@ -18,7 +18,7 @@ sStateID_c::NumberMemo_c sStateID_c::sm_numberMemo;
 sStateID_c::sStateID_c(const char* name);
 
 [[nsmbw(0x8015F940)]]
-sStateID_c::~sStateID_c();
+void* sStateID_c::REMOVED(__dt)(int);
 
 [[nsmbw(0x8015F980)]]
 bool sStateID_c::isNull() const;

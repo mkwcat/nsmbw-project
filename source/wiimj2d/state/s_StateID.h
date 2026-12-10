@@ -28,28 +28,28 @@ public:
     sStateID_c(const char* name);
 
     /* VT+0x08 0x8015F940 */
-    virtual ~sStateID_c();
+    void* REMOVED(__dt)(int) override;
 
     /* VT+0x0C 0x8015F980 */
-    virtual bool isNull() const;
+    bool isNull() const override;
 
     /* VT+0x10 0x8015F990 */
-    virtual bool isEqual(const sStateIDIf_c& other) const;
+    bool isEqual(const sStateIDIf_c& other) const override;
 
     /* VT+0x14 0x8015FA00 */
-    virtual bool operator==(const sStateIDIf_c& other) const;
+    bool operator==(const sStateIDIf_c& other) const override;
 
     /* VT+0x18 0x8015FA10 */
-    virtual bool operator!=(const sStateIDIf_c& other) const;
+    bool operator!=(const sStateIDIf_c& other) const override;
 
     /* VT+0x1C 0x8015FA50 */
-    virtual bool isSameName(const char* name) const;
+    bool isSameName(const char* name) const override;
 
     /* VT+0x20 0x8015FA60 */
-    virtual const char* name() const;
+    const char* name() const override;
 
     /* VT+0x24 0x8015FA70 */
-    virtual unsigned number() const;
+    unsigned number() const override;
 
 protected:
     /**

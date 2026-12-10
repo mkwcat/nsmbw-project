@@ -1,6 +1,7 @@
 #pragma once
 
 #include "s_StateID.h"
+#include <type_traits>
 
 /**
  * An implementation of a state ID for a given class. It adds the ability to call the three state
@@ -10,7 +11,7 @@
 template <class T>
 class sFStateID_c final : public sStateID_c {
 public:
-    typedef void (T::*stateFunc)();
+    using stateFunc = void (T::*)();
 
     /**
      * Constructs a new sFStateID\_c instance.
@@ -79,3 +80,5 @@ private:
      */
     /* 0x24 */ stateFunc mpFinalize;
 };
+
+static_assert(std::is_trivially_destructible_v<sFStateID_c<sStateID_c>>);
