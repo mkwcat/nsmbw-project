@@ -10,7 +10,7 @@ This is still in development, so many of the specified features may not function
 contains the following **optional** new features:
 - Expanded player count of up to 8 players, using 4 Wii Remotes and 4 GameCube controllers.
   - The Classic Controller extension can also be used as an additional controller alongside
-    the connected Wii Remote. Press (+) on the Classic Controller on the character select screen
+    the connected Wii Remote. Press `minus` (-) on the Classic Controller on the character select screen
     to split the Wii Remote and the extension into two separate players.
 - On-screen death messages.
 - Singleplayer Free-for-all and Coin Battle, for the lonely people out there.
