@@ -21,6 +21,7 @@
 #include "m_pad.h"
 #include <egg/core/eggController.h>
 #include <revolution/os.h>
+#include <utility>
 
 /* 0x809A0DB8 */
 dInfo_c::PlyConnectStage_e daWmPlayer_c::ms_plyConnectStage[SUBPLAYER_COUNT];
@@ -48,9 +49,7 @@ daWmPlayer_c::~daWmPlayer_c() {
     // This object doesn't belong to this class, so null it so it doesn't get deleted
     mModelManager.mModel = nullptr;
 
-    if (mPyCamera) {
-        delete mPyCamera;
-    }
+    delete mPyCamera;
 
 #ifndef __has_macintosh_dt_fix
     mModelManager.~dPyMdlMng_c();
@@ -70,14 +69,15 @@ fBase_c::PACK_RESULT_e daWmPlayer_c::create() {
     CreateSubPlayers();
     ASSERT(mModelManager.mModel != nullptr);
 
+    PlayerEntryInit();
+
     // Some shadow related thing maybe?
-    UNDEF_80906FE0(0, -1);
+    initAnm(0, -1);
     CreateShadowModel("character_SV", "g3d/model.brres", "character_SV", true);
     mVisible = true;
 
     initCamera();
     initDemo();
-    PlayerEntryInit();
     updateCourseNode();
 
     return PACK_RESULT_e::SUCCEEDED;
@@ -224,9 +224,9 @@ void daWmPlayer_c::initStartPoint();
 void daWmPlayer_c::initDemo();
 
 [[nsmbw(0x80904120)]]
-u32 daWmPlayer_c::checkCsGuideKey() {
+bool daWmPlayer_c::checkCsGuideKey() {
     if (!UNDEF_809087A0()) {
-        return 0;
+        return false;
     }
 
     auto* core     = mPad::g_currentCore;
@@ -293,36 +293,38 @@ u32 daWmPlayer_c::checkCsGuideKey() {
         }
     }
 
-    u32 uVar6 = m0x288;
-    m0x28C    = 4;
-    m0x288    = 4;
-    u32 uVar5 = UNDEF_80908DA0();
-    u32 uVar3 = UNDEF_80904370(uVar5);
+    KeyDir_e a_OldKeyDir    = std::exchange(m_KeyDir, KeyDir_e::Invalid);
+    m_KeyDir2               = KeyDir_e::Invalid;
+    bool a_isSwitchPosIndex = isW3SwitchPosIndex();
+    bool rtn                = setKeyDir(a_isSwitchPosIndex);
     if ((m0x259 & 0x10) == 0) {
-        if (m0x288 != 4) {
+        if (m_KeyDir != KeyDir_e::Invalid) {
             m0x300 = 0;
-            uVar3  = UNDEF_80904810();
+            rtn    = UNDEF_80904810();
         }
     } else {
-        uVar3 = UNDEF_80904440();
+        rtn = UNDEF_80904440();
     }
-    if (m0x288 == 4) {
-        m0x288 = uVar6;
+    if (m_KeyDir == KeyDir_e::Invalid) {
+        m_KeyDir = a_OldKeyDir;
     }
-    return uVar3;
+    return rtn;
 }
 
 [[nsmbw(0x80904370)]]
-u32 daWmPlayer_c::UNDEF_80904370(u32);
+bool daWmPlayer_c::setKeyDir(bool i_isSwitchPosIndex);
 
 [[nsmbw(0x80904440)]]
-u32 daWmPlayer_c::UNDEF_80904440();
+bool daWmPlayer_c::UNDEF_80904440();
 
 [[nsmbw(0x80904810)]]
-u32 daWmPlayer_c::UNDEF_80904810();
+bool daWmPlayer_c::UNDEF_80904810();
 
 [[nsmbw(0x80907590)]]
 void daWmPlayer_c::updateCourseNode();
+
+[[nsmbw(0x80906FE0)]]
+void daWmPlayer_c::initAnm(int, int);
 
 EXTERN_REPL(0x80907D10, bool daWmPlayer_c::isRouteClosedByGate2(int node));
 
@@ -343,7 +345,7 @@ dWmLib::Dir_e daWmPlayer_c::getMovementDirection();
 bool daWmPlayer_c::UNDEF_809087A0();
 
 [[nsmbw(0x80908DA0)]]
-u32 daWmPlayer_c::UNDEF_80908DA0();
+bool daWmPlayer_c::isW3SwitchPosIndex() const;
 
 /* VT+0x60 0x80909940 */
 [[nsmbw(0x80909940)]]

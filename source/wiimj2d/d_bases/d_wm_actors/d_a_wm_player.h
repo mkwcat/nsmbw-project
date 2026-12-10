@@ -18,10 +18,18 @@ class daWmPlayer_c : public dWmPlayerBase_c {
     // 0x80902790 daWmPlayer_c_classInit
 
 public:
-    // Constants and Types
+    // Constants
     // ^^^^^^
 
     static constexpr u32 SUBPLAYER_COUNT = 8;
+
+    enum class KeyDir_e {
+        Up      = 0,
+        Down    = 1,
+        Left    = 2,
+        Right   = 3,
+        Invalid = 4,
+    };
 
 public:
     // Structors
@@ -34,7 +42,7 @@ public:
      * VT+0x48 0x80902890
      * Destroys the base.
      */
-    virtual ~daWmPlayer_c() override;
+    ~daWmPlayer_c() override;
 
 public:
     // Virtual Methods
@@ -44,44 +52,44 @@ public:
      * VT+0x08 0x80902960
      * do method for the create operation.
      */
-    virtual PACK_RESULT_e create() override;
+    PACK_RESULT_e create() override;
 
     /**
      * VT+0x14 0x80902B30
      * do method for the delete operation. This method was renamed due to conflict with the delete
      * C++ keyword.
      */
-    virtual PACK_RESULT_e doDelete() override;
+    PACK_RESULT_e doDelete() override;
 
     /**
      * VT+0x20 0x809029E0
      * do method for the execute operation.
      */
-    virtual PACK_RESULT_e execute() override;
+    PACK_RESULT_e execute() override;
 
     /**
      * VT+0x2C 0x80902AC0
      * do method for the draw operation.
      */
-    virtual PACK_RESULT_e draw() override;
+    PACK_RESULT_e draw() override;
 
     /* VT+0x60 0x80909940 */
-    virtual void VT_0x60() override;
+    void VT_0x60() override;
 
     /* VT+0x70 0x8090BE30 */
-    virtual void VT_0x70() override;
+    void VT_0x70() override;
 
     /* VT+0x74 0x8090C160 */
-    virtual void VT_0x74() override;
+    void VT_0x74() override;
 
     /* VT+0x78 0x8090C8E0 */
-    virtual void VT_0x78() override;
+    void VT_0x78() override;
 
     /* VT+0x7C 0x8090C940 */
-    virtual void procDemoLose() override;
+    void procDemoLose() override;
 
     /* VT+0x80 0x8090C8C0 */
-    virtual void VT_0x80() override;
+    void VT_0x80() override;
 
 public:
     // Instance Methods
@@ -115,19 +123,22 @@ public:
     void initDemo();
 
     /* 0x80904120 */
-    u32 checkCsGuideKey();
+    bool checkCsGuideKey();
 
     /* 0x80904370 */
-    u32 UNDEF_80904370(u32);
+    bool setKeyDir(bool i_isSwitchPosIndex);
 
     /* 0x80904440 */
-    u32 UNDEF_80904440();
+    bool UNDEF_80904440();
 
     /* 0x80904810 */
-    u32 UNDEF_80904810();
+    bool UNDEF_80904810();
+
+    /* 0x80904960 */
+    dWmLib::Dir_e getDirFromKeyDir() const;
 
     /* 0x80906FE0 */
-    void UNDEF_80906FE0(s32 param_1, s32 param_2);
+    void initAnm(int, int);
 
     /* 0x80907590 */
     void updateCourseNode();
@@ -145,7 +156,7 @@ public:
     bool UNDEF_809087A0();
 
     /* 0x80908DA0 */
-    u32 UNDEF_80908DA0();
+    bool isW3SwitchPosIndex() const;
 
     /* 0x809093D0 */
     void initPlyConnectStage();
@@ -156,7 +167,7 @@ public:
     // Instance Methods
     // ++++++
 
-    daWmSubPlayer_c* GetSubPlayer() const;
+    [[nodiscard]] daWmSubPlayer_c* GetSubPlayer() const;
 
 public:
     // Static Methods
@@ -208,8 +219,8 @@ public:
 
     u8                          FILL(0x280, 0x288);
 
-    /* 0x288 */ u32             m0x288;
-    /* 0x28C */ u32             m0x28C;
+    /* 0x288 */ KeyDir_e        m_KeyDir;
+    /* 0x28C */ KeyDir_e        m_KeyDir2;
 
     u8                          FILL(0x290, 0x298);
 
