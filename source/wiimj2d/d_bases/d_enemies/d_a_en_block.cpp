@@ -336,7 +336,7 @@ bool daEnBlock_c::create_items(
     }
 
     int     extra_player_count = playernumber_set();
-    u32     base_param         = mParam;
+    u32     base_param         = m_param;
     mVec3_c pos                = mPos;
 
     if (extra_player_count == 0 || m_block_type != 0 || single_item) {
@@ -390,9 +390,9 @@ void daEnBlock_c::create_sub_item() {
         .z = mPos.z,
     };
 
-    fParam_c<daEnItem_c> item_param = mParam & 0x80FFFF7Fu;
+    fParam_c<daEnItem_c> item_param = m_param & 0x80FFFF7Fu;
     item_param.create_type          = 4;
-    item_param.direction            = (mParam >> 29) & 3;
+    item_param.direction            = (m_param >> 29) & 3;
     dActor_c::construct(dProf::EN_ITEM, item_param, &pos, nullptr, mLayer);
 }
 

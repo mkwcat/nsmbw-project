@@ -17,7 +17,7 @@ int daFireBall_Player_c::sm_AliveFireBallCnt[PLAYER_COUNT];
 
 [[nsmbw(0x8011A6B0)]]
 bool daFireBall_Player_c::createCheck() {
-    fParam_c<daFireBall_Player_c> param = mParam;
+    fParam_c<daFireBall_Player_c> param = m_param;
     bool enable = isFireBallEnable(param.plrNo, static_cast<CreateKind_e>(param.createKind));
 
     mPlrNo = m_PlayerNo = param.plrNo;

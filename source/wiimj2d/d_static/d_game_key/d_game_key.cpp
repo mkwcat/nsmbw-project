@@ -8,7 +8,7 @@
 #include "m_pad.h"
 
 [[nsmbw_data_noconstinit(0x8042A230)]]
-dGameKey_c* dGameKey_c::m_instance = [](mHeap::ScopeHeap_c = 0) {
+dGameKey_c* dGameKey_c::m_instance = [](mHeap::AutoCurrentHeap_c = 0) {
     return new dGameKey_c(m_instance);
 }();
 

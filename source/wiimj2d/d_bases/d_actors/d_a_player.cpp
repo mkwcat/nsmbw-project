@@ -135,10 +135,10 @@ void dAcPy_c::setSpinLiftUpReserve() {
                 // Create a new actor with the same settings
                 DEBUG_REPORT(
                     "Clone actor of type %s with settings 0x%08lX\n",
-                    dProf::getName(actor->mProfName), mParam
+                    dProf::getName(actor->getProfName()), m_param
                 );
                 actor = dActor_c::construct(
-                    actor->mProfName, actor->mParam, &mPos, &actor->mAngle, actor->mLayer
+                    actor->getProfName(), actor->getParam(), &mPos, &actor->mAngle, actor->mLayer
                 );
             }
 
@@ -168,7 +168,7 @@ void dAcPy_c::setSpinLiftUpReserve() {
     }
 
     if (actor != nullptr) {
-        mCarryActorID = actor->mUniqueID;
+        mCarryActorID = actor->getUniqueID();
         m0x27E0       = 0;
         mPyMdlMng.mModel->mVisibilityFlags |= 4;
         if (dAcPy_c* player = actor->castToPlayer()) {

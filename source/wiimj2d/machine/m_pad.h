@@ -78,18 +78,18 @@ void endPad();
 int getBatteryLevel_ch(CH_e chan);
 
 /* 0x8016F570 @renamed */
-PadID setCurrentChannel(PadID id);
+PadID setCurrentChannel(PadID i_pad);
 
 bool isGameCubeChannel(CH_e chan);
 
 void setPlayerOrder(const std::array<CH_e, PAD_COUNT>& order);
 
-void setPlayerOrder(PadID id, CH_e chan);
+void setPlayerOrder(PadID i_pad, CH_e chan);
 
 inline CH_e getChannel(
-    PadID id
+    PadID i_pad
 ) {
-    return g_channel[id];
+    return g_channel[i_pad];
 }
 
 constexpr CH_e getClassicChannel(

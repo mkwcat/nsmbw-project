@@ -5,29 +5,31 @@
 namespace mHeap {
 
 /* 0x8016E630 */
-EGG::Heap* setCurrentHeap(EGG::Heap* heap);
+EGG::Heap* setCurrentHeap(EGG::Heap* i_heap);
 
 extern EGG::ExpHeap* g_gameHeaps[3];
 extern EGG::ExpHeap* g_archiveHeap;
 extern EGG::ExpHeap* g_commandHeap;
 extern EGG::ExpHeap* g_dylinkHeap;
 
-class ScopeHeap_c {
+class AutoCurrentHeapSimple_c {
 public:
-    inline ScopeHeap_c(
-        EGG::Heap* heap
+    AutoCurrentHeapSimple_c(
+        EGG::Heap* i_NewHeap
     )
-        : mOldHeap(setCurrentHeap(heap)) {}
+        : m_OldHeap(setCurrentHeap(i_NewHeap)) {}
 
-    inline ScopeHeap_c(
-        int heap
+    AutoCurrentHeapSimple_c(
+        int i_NewHeapID
     )
-        : ScopeHeap_c(g_gameHeaps[0]) {}
+        : AutoCurrentHeapSimple_c(g_gameHeaps[i_NewHeapID]) {}
 
-    inline ~ScopeHeap_c() { setCurrentHeap(mOldHeap); }
+    ~AutoCurrentHeapSimple_c() { setCurrentHeap(m_OldHeap); }
 
 private:
-    EGG::Heap* const mOldHeap;
+    EGG::Heap* const m_OldHeap;
 };
+
+using AutoCurrentHeap_c = AutoCurrentHeapSimple_c;
 
 } // namespace mHeap

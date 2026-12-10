@@ -1,7 +1,5 @@
-#ifndef M3D_M_CALC_RATIO_H
-#define M3D_M_CALC_RATIO_H
+#pragma once
 
-#include "m_allocator.h"
 #include <egg/core/eggFrmHeap.h>
 
 namespace m3d {
@@ -40,5 +38,3 @@ private:
 };
 
 } // namespace m3d
-
-#endif

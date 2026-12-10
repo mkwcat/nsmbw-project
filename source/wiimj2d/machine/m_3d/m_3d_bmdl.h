@@ -1,8 +1,8 @@
 #pragma once
 
 #include "m_3d_banm.h"
-#include "m_3d_scnleaf.h"
-#include "m_math.h"
+#include "m_3d_scnLeaf.h"
+#include "m_vec.h"
 #include <nw4r/g3d/g3d_resmat.h>
 #include <nw4r/g3d/g3d_scnmdlsmpl.h>
 #include <nw4r/math/types.h>
@@ -16,7 +16,7 @@ class bmdl_c : public scnLeaf_c {
 
 public:
     bmdl_c()
-        : mpCurrentAnm(nullptr) {}
+        : m_currentAnm(nullptr) {}
 
     /* VT+0x08 */ virtual ~bmdl_c();
 
@@ -48,7 +48,7 @@ public:
     bool getBounds(mVec3_c* min, mVec3_c* max);
 
 private:
-    banm_c* mpCurrentAnm;
+    /* 0x8 */ banm_c* m_currentAnm;
 };
 
 } // namespace m3d

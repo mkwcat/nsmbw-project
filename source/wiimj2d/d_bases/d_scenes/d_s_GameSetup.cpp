@@ -54,7 +54,7 @@ bool dScGameSetup_c::Phase_CreateLayoutManagers() {
     mpEasyPairing  = NEW(dEasyPairing_c*, EASY_PAIRING, 0);
     mpSequenceBG   = NEW(dSequenceBG_c*, SEQUENCE_BG, 0);
 
-    mpFileSelect   = NEW(dFileSelect_c*, FILE_SELECT, mParam);
+    mpFileSelect   = NEW(dFileSelect_c*, FILE_SELECT, m_param);
     for (std::size_t i = 0; i < std::size(mpDateFile); i++) {
         mpFileSelect->mpDateFile[i] = mpDateFile[i] = NEW(dDateFile_c*, DATE_FILE, i);
     }

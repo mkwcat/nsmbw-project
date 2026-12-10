@@ -1,5 +1,4 @@
-#ifndef M3D_M_FANM_H
-#define M3D_M_FANM_H
+#pragma once
 
 #include "m_3d_banm.h"
 
@@ -16,10 +15,9 @@ enum playMode_e {
 class fanm_c : public banm_c {
 public:
     fanm_c();
-    virtual ~fanm_c();
+    ~fanm_c() override;
 
-    virtual int getType() const = 0;
-    virtual void play();
+    void play() override;
 
     void set(f32, playMode_e, f32, f32);
     void set2(f32, playMode_e, f32, f32, f32);
@@ -27,32 +25,22 @@ public:
     void setFrameOnly(f32);
     bool isStop() const;
     bool checkFrame(f32) const;
-    bool unk_802EAE70() const;
 
-    inline void setPlayState(
-        playMode_e state
+    void setPlayMode(
+        playMode_e mode
     ) {
-        mPlayState = state;
+        m_playMode = mode;
     }
 
-    inline f32 getEndFrame() { return mEndFrame; }
+    f32 getFrameMax() { return m_frameMax; }
 
-    // Something about this is wrong
-    inline void setStartFrame(
-        f32 f
-    ) {
-        mEndFrame = f;
-    }
-
-    inline f32 getStartFrame() { return mStartFrame; }
+    f32 getFrameStart() { return m_frameStart; }
 
 private:
-    f32 mEndFrame;
-    f32 mStartFrame;
-    f32 mCurrentFrame;
-    u8  mPlayState;
+    f32 m_frameMax;
+    f32 m_frameStart;
+    f32 m_currentFrame;
+    u8  m_playMode;
 };
 
 } // namespace m3d
-
-#endif

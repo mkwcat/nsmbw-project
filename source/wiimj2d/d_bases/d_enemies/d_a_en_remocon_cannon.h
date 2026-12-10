@@ -2,8 +2,8 @@
 
 #include "d_ef.h"
 #include "d_enemy.h"
-#include "m_3d_anmchr.h"
-#include "m_3d_anmtexpat.h"
+#include "m_3d_anmChr.h"
+#include "m_3d_anmTexPat.h"
 #include "m_vec.h"
 #include <nw4r/g3d/g3d_resfile.h>
 

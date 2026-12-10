@@ -30,8 +30,8 @@ dActor_c::~dActor_c();
 
 [[nsmbw(0x80064350)]]
 fBase_c::PACK_RESULT_e dActor_c::preCreate() {
-    if (!getEx()) {
-        mExData = new dActorEx_c;
+    if (!getExP()) {
+        m_exP = new dActorEx_c;
     }
     return dBaseActor_c::preCreate();
 }
@@ -57,12 +57,12 @@ void dActor_c::postExecute(
             mPos.x = dScStage_c::getLoopPosX(mPos.x);
         }
         mCc.clear();
-        if (!mDeleteRequested) {
+        if (!m_deleteReq) {
             mBc.checkLink();
             mRc.chkLink();
         }
         if (mActorProperties & 0x8) {
-            dAttention_c::mspInstance->entry(mUniqueID);
+            dAttention_c::mspInstance->entry(m_uniqueID);
         }
         m0x310 = {0.0f, 0.0f};
 
@@ -205,7 +205,7 @@ bool dActor_c::checkNoCollide(
 
     // True if a1 is a player carrying a2
     auto checkCarry = [](dActor_c* a1, dActor_c* a2) -> bool {
-        if (a1->mProfName != dProf::PLAYER) {
+        if (a1->getProfName() != dProf::PLAYER) {
             return false;
         }
 
@@ -243,7 +243,7 @@ constexpr std::bitset<dProf::COUNT> cCloneActorAllowed = [] {
 }();
 
 bool dActor_c::isCloneAllowed() const {
-    return cCloneActorAllowed[dProf::toStatic(mProfName)];
+    return cCloneActorAllowed[dProf::toStatic(m_profName)];
 }
 
 [[nsmbw(0x800651C0)]]

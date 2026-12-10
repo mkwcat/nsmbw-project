@@ -1,8 +1,8 @@
 #pragma once
 
 #include "d_player_model_base.h"
-#include "m_3d_anmmatclr.h"
-#include "m_3d_anmtexpat.h"
+#include "m_3d_anmMatClr.h"
+#include "m_3d_anmTexPat.h"
 #include "m_3d_mdl.h"
 #include <nw4r/g3d/g3d_resfile.h>
 

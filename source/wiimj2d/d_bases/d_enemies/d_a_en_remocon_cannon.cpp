@@ -316,7 +316,7 @@ void daEnRemoconCannon_c::firePlayer(
     dAcPy_c* player       = daPyMng_c::getPlayer(playerType);
     if (player != nullptr) {
         player->endDemoDokanCannon(mStagePos);
-        float mod    = modifiers[mParam & 3];
+        float mod    = modifiers[m_param & 3];
         float accelF = nw4r::math::SinFIdx(mTargetAngle * 1.875 * 0.00390625);
         float speedY = nw4r::math::CosFIdx(mTargetAngle * 1.875 * 0.00390625);
 

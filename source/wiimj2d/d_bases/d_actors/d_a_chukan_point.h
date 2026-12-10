@@ -1,7 +1,7 @@
 #pragma once
 
 #include "d_actor_state.h"
-#include "m_3d_anmtexpat.h"
+#include "m_3d_anmTexPat.h"
 #include "m_3d_mdl.h"
 #include "s_State.h"
 

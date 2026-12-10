@@ -1,7 +1,7 @@
 #pragma once
 
 #include "d_enemy.h"
-#include "m_3d_anmtexpat.h"
+#include "m_3d_anmTexPat.h"
 #include <nw4r/g3d/g3d_resanmtexpat.h>
 #include <nw4r/g3d/g3d_resfile.h>
 

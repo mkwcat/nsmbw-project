@@ -101,15 +101,15 @@ public:
     // Instance Variables
     // ^^^^^^
 
-    /* 0x64 */ cUnaryTreeMg_c mOwnedTree;
+    /* 0x64 */ cUnaryTreeMg_c m_tree;
 
     /**
      * A string describing the kind of this base.
      */
-    /* 0x68 */ const char* mpKindString;
+    /* 0x68 */ const char* m_kindString;
 
     /**
      * A string representing the name of the profile this base belongs to.
      */
-    /* 0x6C */ const char* mpNameString;
+    /* 0x6C */ const char* m_profNameString;
 };

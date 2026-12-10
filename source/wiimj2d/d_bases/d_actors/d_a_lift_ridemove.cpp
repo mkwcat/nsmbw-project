@@ -31,7 +31,7 @@ bool daLiftRideMove_c::isAllPlayerOnLift() {
     }
 
     if (numPlayer < daPyMng_c::mNum) {
-        return numPlayer != 0 && (mParam & (1u << 28));
+        return numPlayer != 0 && (m_param & (1u << 28));
     }
 
     return daPyMng_c::mNum != 0;

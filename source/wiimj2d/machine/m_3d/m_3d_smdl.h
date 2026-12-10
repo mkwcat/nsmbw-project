@@ -1,8 +1,6 @@
-#ifndef M3D_M_SMDL_H
-#define M3D_M_SMDL_H
+#pragma once
 
 #include "m_3d_bmdl.h"
-#include "m_3d_scnleaf.h"
 #include <nw4r/g3d/g3d_resmdl.h>
 
 namespace m3d {
@@ -25,5 +23,3 @@ public:
 };
 
 } // namespace m3d
-
-#endif

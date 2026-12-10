@@ -4,7 +4,7 @@
 #include "d_allocator.h"
 #include "d_pc.h"
 #include "d_rot_shake.h"
-#include "m_3d_anmchr.h"
+#include "m_3d_anmChr.h"
 #include "m_3d_mdl.h"
 
 class daTarzanIvy_c : public dActor_c {

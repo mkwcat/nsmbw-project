@@ -1,7 +1,7 @@
-// m_3d_anmchr.cpp
+// m_3d_anmChr.cpp
 // NSMBW .text: 0x80165210 - 0x80165660
 
-#include "m_3d_anmchr.h"
+#include "m_3d_anmChr.h"
 
 namespace m3d {
 

@@ -4,9 +4,9 @@
 #include "d_allocator.h"
 #include "d_enemy.h"
 #include "d_profile.h"
-#include "m_3d_anmchr.h"
-#include "m_3d_anmtexpat.h"
-#include "m_3d_anmtexsrt.h"
+#include "m_3d_anmChr.h"
+#include "m_3d_anmTexPat.h"
+#include "m_3d_anmTexSrt.h"
 #include "m_3d_mdl.h"
 #include "s_State.h"
 

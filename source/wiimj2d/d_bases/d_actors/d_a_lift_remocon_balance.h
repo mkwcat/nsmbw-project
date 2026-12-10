@@ -3,8 +3,8 @@
 #include "d_a_lift_remocon_main.h"
 #include "d_allocator.h"
 #include "d_rot_shake.h"
-#include "m_3d_anmchr.h"
-#include "m_3d_anmtexpat.h"
+#include "m_3d_anmChr.h"
+#include "m_3d_anmTexPat.h"
 
 class daRemoconBalance_c : public daLiftRemoconMain_c {
     // Original size: 0x668

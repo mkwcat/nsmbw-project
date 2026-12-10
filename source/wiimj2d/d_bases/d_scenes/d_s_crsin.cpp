@@ -166,7 +166,7 @@ void dScCrsin_c::executeState_resWaitProc2() {
 void dScCrsin_c::executeState_DispEndCheck() {
     if (m_isDispOff) {
         mFader_c::mFader->setStatus(mFader_c::EStatus::OPAQUE);
-        return dStage_c::setNextStage(0, mParam);
+        return dStage_c::setNextStage(0, m_param);
     }
 
     if (mPreGameLyt.m0x2E1) {
@@ -176,6 +176,6 @@ void dScCrsin_c::executeState_DispEndCheck() {
         return;
     }
     if (mPreGameLyt.m_dispEndTimer == 0 || dGameKey_c::getCurrentCore()->isTrig(0xF0F)) {
-        return dStage_c::setNextStage(0, mParam);
+        return dStage_c::setNextStage(0, m_param);
     }
 }

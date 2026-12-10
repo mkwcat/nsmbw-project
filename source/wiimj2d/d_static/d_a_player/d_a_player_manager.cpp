@@ -498,7 +498,7 @@ bool daPyMng_c::setYoshi(
 
     for (int i = 0; i < PLAYER_COUNT; i++) {
         if (m_yoshiID[i] == fBaseID_e::NONE) {
-            m_yoshiID[i] = yoshi->mUniqueID;
+            m_yoshiID[i] = yoshi->getUniqueID();
             return true;
         }
     }
@@ -510,7 +510,7 @@ void daPyMng_c::releaseYoshi(
     daPlBase_c* yoshi
 ) {
     for (int i = 0; i < PLAYER_COUNT; i++) {
-        if (m_yoshiID[i] == yoshi->mUniqueID) {
+        if (m_yoshiID[i] == yoshi->getUniqueID()) {
             m_yoshiID[i] = fBaseID_e::NONE;
             return;
         }

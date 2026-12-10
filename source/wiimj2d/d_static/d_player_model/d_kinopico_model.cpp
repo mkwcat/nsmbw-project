@@ -5,7 +5,7 @@
 
 #include "d_player_model.h"
 #include "d_player_model_manager.h"
-#include "m_3d_anmtexpat.h"
+#include "m_3d_anmTexPat.h"
 #include "m_3d_mdl.h"
 #include <nw4r/g3d/g3d_resmdl.h>
 

@@ -23,13 +23,13 @@ public:
      */
     cTreeNd_c* getTreeNextNotChild() const;
 
-    cTreeNd_c* getParent() const { return mpParent; }
+    cTreeNd_c* getParent() const { return m_parent; }
 
-    cTreeNd_c* getChild() const { return mpChild; }
+    cTreeNd_c* getChild() const { return m_child; }
 
-    cTreeNd_c* getBrPrev() const { return mpPrev; }
+    cTreeNd_c* getBrPrev() const { return m_brPrev; }
 
-    cTreeNd_c* getBrNext() const { return mpNext; }
+    cTreeNd_c* getBrNext() const { return m_brNext; }
 
 protected:
     /**
@@ -37,10 +37,10 @@ protected:
      */
     void forcedClear();
 
-    /* 0x00 */ cTreeNd_c* mpParent; // Parent node.
-    /* 0x04 */ cTreeNd_c* mpChild;  // Child node.
-    /* 0x08 */ cTreeNd_c* mpPrev;   // Previous sibling node.
-    /* 0x0C */ cTreeNd_c* mpNext;   // Next sibling node.
+    /* 0x00 */ cTreeNd_c* m_parent; // Parent node.
+    /* 0x04 */ cTreeNd_c* m_child;  // Child node.
+    /* 0x08 */ cTreeNd_c* m_brPrev; // Previous sibling node.
+    /* 0x0C */ cTreeNd_c* m_brNext; // Next sibling node.
 
     friend class cTreeMg_c;
 };
@@ -53,30 +53,24 @@ class cTreeMg_c {
 
 public:
     /**
-     * Constructs a new tree container.
-     */
-    constexpr cTreeMg_c()
-        : mpRootNode(nullptr) {}
-
-    /**
      * Adds a node to the tree, either to the root node or to a specified parent node.
      *
-     * @param node The node to add.
-     * @param parent The parent node to attach it to, or @p nullptr to attach it to the tree root.
+     * @param i_Node The node to add.
+     * @param i_Parent The parent node to attach it to, or @p nullptr to attach it to the tree root.
      * @return If the operation was successful.
      */
-    bool addTreeNode(cTreeNd_c* node, cTreeNd_c* parent);
+    bool addTreeNode(cTreeNd_c* i_Node, cTreeNd_c* i_Parent);
 
     /**
      * Removes a node from the tree.
      *
-     * @param node The node to remove.
+     * @param i_Node The node to remove.
      * @return If the operation was successful.
      */
-    /* 0x80161760 */ bool removeTreeNode(cTreeNd_c* node);
+    /* 0x80161760 */ bool removeTreeNode(cTreeNd_c* i_Node);
 
-    constexpr cTreeNd_c* getRootNode() const { return mpRootNode; }
+    constexpr cTreeNd_c* getRootNode() const { return m_rootNode; }
 
 protected:
-    /* 0x0 */ cTreeNd_c* mpRootNode; // Root node of the tree.
+    /* 0x0 */ cTreeNd_c* m_rootNode = nullptr; // Root node of the tree.
 };

@@ -2,12 +2,12 @@
 #define NW4R_G3D_FOG_H
 
 #include "g3d_rescommon.h"
+#include "nw4r/math/types.h"
 #include "nw4r/ut/Color.h"
-#include <nw4r/math/types.h>
 #include <revolution/gx/GXEnum.h>
+#include <revolution/gx/GXStruct.h>
 
-namespace nw4r {
-namespace g3d {
+namespace nw4r::g3d {
 struct FogData {
     GXFogType     mFogType;           // at 0x0
     f32           mStartZ;            // at 0x4
@@ -24,7 +24,7 @@ struct FogData {
 struct Fog {
     ResCommon<FogData> mFogData;
 
-    inline Fog(
+    Fog(
         void* vptr
     )
         : mFogData(vptr) {}
@@ -35,10 +35,10 @@ struct Fog {
     void SetFogRangeAdjParam(u16, u16, const math::MTX44&);
     void SetGP() const;
 
-    bool IsValid() const { return mFogData.IsValid(); }
+    [[nodiscard]] bool IsValid() const { return mFogData.IsValid(); }
 
-    bool IsFogRangeAdjEnable() const {
-        return (IsValid() && mFogData.ref().mFogRangeAdjEnable != 1) ? true : false;
+    [[nodiscard]] bool IsFogRangeAdjEnable() const {
+        return IsValid() && mFogData.ref().mFogRangeAdjEnable != 1;
     }
 
     void SetFogColor(
@@ -77,7 +77,6 @@ struct Fog {
         }
     }
 };
-} // namespace g3d
-} // namespace nw4r
+} // namespace nw4r::g3d
 
 #endif

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "m_allocator.h"
 #include <nw4r/g3d/g3d_scnobj.h>
 
 namespace m3d {
@@ -44,10 +43,10 @@ public:
 
     void setPriorityDraw(int, int);
 
-    inline nw4r::g3d::ScnLeaf* getG3dObject() { return mpScnLeaf; }
+    nw4r::g3d::ScnLeaf* getG3dObject() { return m_scnLeaf; }
 
 protected:
-    /* 0x4 */ nw4r::g3d::ScnLeaf* mpScnLeaf;
+    /* 0x4 */ nw4r::g3d::ScnLeaf* m_scnLeaf;
 };
 
 } // namespace m3d

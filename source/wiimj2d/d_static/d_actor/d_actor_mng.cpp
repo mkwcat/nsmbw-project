@@ -20,7 +20,7 @@ void dActorMng_c::finalUpdate() {
     for (fBase_c* base = nullptr;
          (base = fManager_c::searchBaseByProfName(dProf::ICE_ACTOR, base)) != nullptr;) {
         auto* actor = static_cast<dBaseActor_c*>(base);
-        if (!actor->mDeleteRequested) {
+        if (!actor->m_deleteReq) {
             actor->finalUpdate();
         }
     }
@@ -31,11 +31,11 @@ void dActorMng_c::finalUpdate() {
         auto* actor = static_cast<dBaseActor_c*>(base);
 
         // Add call to finalUpdateCarry
-        if (!actor->mDeleteRequested && dActorEx_c::get(base) != nullptr) {
+        if (!actor->m_deleteReq && dActorEx_c::get(base) != nullptr) {
             static_cast<dActor_c*>(base)->finalUpdateCarry();
         }
 
-        if (actor->mProfName != dProf::ICE_ACTOR && !actor->mDeleteRequested) {
+        if (actor->getProfName() != dProf::ICE_ACTOR && !actor->m_deleteReq) {
             actor->finalUpdate();
         }
     }

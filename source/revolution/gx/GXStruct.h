@@ -20,4 +20,9 @@ struct GXTexObj;
 
 struct GXTlutObj;
 
+using GXFogAdjTable = struct _GXFogAdjTable {
+    SIZE_ASSERT(0x14);
+    /* 0x00 */ u16 r[10];
+};
+
 EXTERN_C_END

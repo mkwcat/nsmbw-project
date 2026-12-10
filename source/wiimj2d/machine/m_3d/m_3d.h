@@ -1,10 +1,9 @@
-#ifndef M3D_H
-#define M3D_H
+#pragma once
 
 #include <egg/core/eggHeap.h>
 // #include <egg/gfx/eggFog.h>
 // #include <egg/gfx/eggLight.h>
-#include "m_3d_scnleaf.h"
+#include "m_3d_scnLeaf.h"
 #include "m_allocator.h"
 #include <nw4r/g3d/g3d_resmdl.h>
 #include <nw4r/g3d/g3d_scnroot.h>
@@ -26,28 +25,28 @@ extern size_t l_alignment;
 } // namespace internal
 
 bool create(
-    EGG::Heap* pHeap, u32 maxNumChildren, u32 maxNumScnObj, u32 numLightObj, u32 numLightSet
+    EGG::Heap* i_heap, u32 maxNumChildren, u32 maxNumScnObj, u32 numLightObj, u32 numLightSet
 );
 bool create(
-    EGG::Heap* pHeap, GXPixelFmt pxlFmt, GXColor clearColor, u32 maxNumChildren, u32 maxNumScnObj,
+    EGG::Heap* i_heap, GXPixelFmt pxlFmt, GXColor clearColor, u32 maxNumChildren, u32 maxNumScnObj,
     u32 numLightObj, u32 numLightSet, u32 numLightMgr, u32 numFogMgr
 );
-bool createLightMgr(EGG::Heap*, u16, u16, u8, bool, int);
-bool createFogMgr(EGG::Heap*, int, int);
+bool createLightMgr(EGG::Heap* i_heap, u16, u16, u8, bool, int i_id);
+bool createFogMgr(EGG::Heap* i_heap, int, int i_id);
 
 nw4r::g3d::ScnRoot* getScnRoot();
-nw4r::g3d::Camera getCamera(int id);
+nw4r::g3d::Camera getCamera(int i_id);
 nw4r::g3d::Camera getCurrentCamera();
 int getCurrentCameraID();
 
-// EGG::LightManager *getLightMgr(int idx);
-// EGG::FogManager *getFogMgr(int idx);
-void drawDone(int idx);
-void drawLightMapTexture(int idx);
+// EGG::LightManager *getLightMgr(int i_id);
+// EGG::FogManager *getFogMgr(int i_id);
+void drawDone(int i_id);
+void drawLightMapTexture(int i_id);
 
-void calcWorld(int idx);
+void calcWorld(int i_id);
 void calcMaterial();
-void calcView(int idx);
+void calcView(int i_id);
 
 void drawOpa();
 void drawXlu();
@@ -73,5 +72,3 @@ public:
 };
 
 } // namespace m3d
-
-#endif

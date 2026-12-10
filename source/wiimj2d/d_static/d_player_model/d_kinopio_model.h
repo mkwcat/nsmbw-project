@@ -1,7 +1,7 @@
 #pragma once
 
 #include "d_player_model.h"
-#include "m_3d_anmtexpat.h"
+#include "m_3d_anmTexPat.h"
 
 class dKinopioMdl_c final : public dPlayerMdl_c {
     SIZE_ASSERT(0x87C);

@@ -42,16 +42,16 @@ void fBase_c::postDelete(
     }
 
     // Remove from all manager lists
-    fManager_c::m_connectManage.removeTreeNode(&mMng.mConnectNode);
-    fManager_c::m_searchManage[mMng.getSearchTableNum()].removeLineNode(&mMng.mSearchNode);
-    fManager_c::m_deleteManage.removeLineNode(&mMng.mMainNode);
+    fManager_c::m_connectManage.removeTreeNode(&m_manage.mConnectNode);
+    fManager_c::m_searchManage[m_manage.getSearchTableNum()].removeLineNode(&m_manage.mSearchNode);
+    fManager_c::m_deleteManage.removeLineNode(&m_manage.mMainNode);
 
     // Delete the heap
-    if (mHeap != nullptr) {
-        mHeap->destroy();
+    if (m_heap != nullptr) {
+        m_heap->destroy();
     }
 
-    fExBase_c* exData = mExData;
+    fExBase_c* exData = m_exP;
 
     // Delete the base itself
     delete this;
@@ -116,3 +116,4 @@ fBase_c* fBase_c::createChild(fProfName profName, fBase_c* parent, u32 param, u8
 
 [[nsmbw(0x80162C60)]]
 fBase_c* fBase_c::createRoot(fProfName profName, u32 param, u8 groupType);
+

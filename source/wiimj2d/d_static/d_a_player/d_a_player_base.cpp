@@ -514,9 +514,9 @@ void daPlBase_c::addDeathMessage(
     }
 
     fBaseID_e lastHit      = s_lastHitEnemy[mPlrNo];
-    s_lastHitEnemy[mPlrNo] = source ? source->mUniqueID : fBaseID_e::NONE;
+    s_lastHitEnemy[mPlrNo] = source ? source->getUniqueID() : fBaseID_e::NONE;
 
-    bool        repeat     = source ? source->mUniqueID == lastHit : false;
+    bool        repeat     = source ? source->getUniqueID() == lastHit : false;
 
     const char* selfName   = dProf::getFormattedName(this);
     if (selfName == nullptr) {
@@ -524,7 +524,7 @@ void daPlBase_c::addDeathMessage(
     }
 
     const char* enemyName     = dProf::getFormattedName(source);
-    dProfName   enemy         = source ? source->mProfName : dProf::LASTACTOR;
+    dProfName   enemy         = source ? source->getProfName() : dProf::LASTACTOR;
 
     fBase_c*    lastEnemy     = fManager_c::searchBaseByID(lastHit);
     const char* lastEnemyName = nullptr;

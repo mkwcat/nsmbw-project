@@ -151,7 +151,7 @@ daBgCarry_c::~daBgCarry_c() {
 
 fBase_c::PACK_RESULT_e daBgCarry_c::create() {
     // Assign members based on actor parameters
-    mTileNum                    = mParam & 0xFFFF;
+    mTileNum                    = m_param & 0xFFFF;
 
     // Initialize the tile renderer
     dPanelObjMgr_c* panelObjMgr = dBg_c::m_bg_p->getPanelObjMgr(0);

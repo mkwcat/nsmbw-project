@@ -1,9 +1,7 @@
-#ifndef M3D_M_ANMCHRBLEND_H
-#define M3D_M_ANMCHRBLEND_H
+#pragma once
 
-#include "m_3d_anmchr.h"
+#include "m_3d_anmChr.h"
 #include "m_3d_banm.h"
-#include "m_3d_bmdl.h"
 #include <nw4r/g3d/g3d_anmchr.h>
 
 namespace m3d {
@@ -24,5 +22,3 @@ public:
 };
 
 } // namespace m3d
-
-#endif

@@ -3,6 +3,7 @@
 #include "f_base_id.h"
 #include "f_manager.h"
 #include "f_profile.h"
+#include "slu/enumops.hpp"
 #include <cstdlib>
 
 class fArcLoad_c;
@@ -135,7 +136,7 @@ public:
     /**
      * Controls if the execute and draw operations should be skipped.
      */
-    enum class PROC_DISABLE_e {
+    enum class CHILD_STOP_STATE_e : u8 {
         /**
          * Execution is disabled, and this is a root base.
          */
@@ -154,14 +155,14 @@ public:
         DISABLE_DRAW         = 8,
     };
 
-public:
+protected:
     // Instance Variables
     // ^^^^^^
 
     /**
      * Unique ID that is incremented for every created base.
      */
-    /* 0x00 */ fBaseID_e mUniqueID;
+    /* 0x00 */ fBaseID_e m_uniqueID;
 
     /**
      * The current unique ID.
@@ -172,99 +173,75 @@ public:
      * A bitfield that configures the base's behaviour. (Represents nybbles 5 to 12 of Reggie's
      * spritedata).
      */
-    /* 0x04 */ u32 mParam;
+    /* 0x04 */ u32 m_param;
 
     /**
      * The base's profile name
      */
-    /* 0x08 */ fProfName mProfName;
+    /* 0x08 */ fProfName m_profName;
 
-    /**
-     * The temporary state value for the profile name.
-     */
-    /* 0x8042A678 */ static u16 m_tmpCtProfName;
-
-protected:
     /**
      * The base's lifecycle state. Value is a ::LIFECYCLE_e.
      */
-    /* 0x0A */ u8 mLifecycleState;
+    /* 0x0A */ u8 m_procStatus;
 
     /**
      * If deletion of the base was requested, but the corresponding operation has not been scheduled
      * yet.
      */
-    /* 0x0B */ bool mDeleteRequested;
+    /* 0x0B */ bool m_deleteReq;
 
     /**
      * If the create operation was completed, but scheduling the execute and draw operations isn't
      * possible at this time. If true, scheduling will be deferred to the next connect
      * operation.
      */
-    /* 0x0C */ bool mDeferExecute;
+    /* 0x0C */ bool m_addExeReq;
 
     /**
      * If the create operation has not been completed, and rescheduling it isn't possible at this
      * time.If true, rescheduling will be deferred to the next connect
      * operation.
      */
-    /* 0x0D */ bool mDeferRetryCreate;
+    /* 0x0D */ bool m_addCreReq;
 
     /**
      * The base's group type. Value is a ::GROUP_TYPE_e.
      */
-    /* 0x0E */ u8 mGroupType;
+    /* 0x0E */ u8 m_groupType;
 
     /**
      * The operations to be skipped. Value is a ::PROC_DISABLE_e.
      */
-    /* 0x0F */ u8 mProcControl;
-
-    /**
-     * Checks if a flag is set in ::mProcControl.
-     */
-    bool isProcControlFlag(
-        u8 flag
-    ) const {
-        return (mProcControl & flag) != 0;
-    }
-
-    /**
-     * Sets a flag in ::mProcControl.
-     */
-    void setProcControlFlag(
-        u8 flag
-    ) {
-        mProcControl |= flag;
-    }
-
-    /**
-     * Clears a flag in ::mProcControl.
-     */
-    void clearProcControlFlag(
-        u8 flag
-    ) {
-        mProcControl &= ~flag;
-    }
+    /* 0x0F */ CHILD_STOP_STATE_e m_childStopState;
 
     /**
      * The base's process manager.
      */
-    /* 0x10 */ fManager_c mMng;
+    /* 0x10 */ fManager_c m_manage;
 
     /* 0x50 */ union {
-        fArcLoad_c* REMOVED(mArcLoad);
-        fExBase_c*  mExData;
+        fArcLoad_c* REMOVED(m_arcLoadP);
+        fExBase_c*  m_exP;
     };
 
     /* @unused */
-    /* 0x54 */ fLiMgBa_c mUnusedList;
+    /* 0x54 */ fLiMgBa_c m_line;
 
     /**
      * The base's dedicated heap.
      * @unused
      */
-    /* 0x5C */ EGG::FrmHeap* mHeap;
+    /* 0x5C */ EGG::FrmHeap* m_heap;
+
+private:
+    // Static Variables
+    // ^^^^^^
+
+    /**
+     * The temporary state value for the profile name.
+     */
+    /* 0x8042A678 */ static u16 m_tmpCtProfName;
 
 public:
     // Virtual Functions
@@ -388,11 +365,30 @@ public:
     // Instance Methods
     // ^^^^^^
 
-    [[nodiscard]] fBaseID_e getID() const { return mUniqueID; }
+    [[nodiscard]] fBaseID_e getUniqueID() const { return m_uniqueID; }
 
-    [[nodiscard]] fExBase_c* getEx() { return mExData; }
+    [[nodiscard]] u32 getParam() const { return m_param; }
 
-    [[nodiscard]] const fExBase_c* getEx() const { return mExData; }
+    [[nodiscard]] fProfName getProfName() const { return m_profName; }
+
+    [[nodiscard]] fExBase_c* getExP() { return m_exP; }
+
+    [[nodiscard]] const fExBase_c* getExP() const { return m_exP; }
+
+    /**
+     * Checks if a flag is set in m_childStopState.
+     */
+    [[nodiscard]] bool isChildStopState(CHILD_STOP_STATE_e i_flag) const;
+
+    /**
+     * Sets a flag in m_childStopState.
+     */
+    void setChildStopState(CHILD_STOP_STATE_e i_flag);
+
+    /**
+     * Clears a flag in m_childStopState.
+     */
+    void clearChildStopState(CHILD_STOP_STATE_e i_flag);
 
     /**
      * Requests deletion of the base. Calling this function multiple times has no effect.
@@ -447,3 +443,23 @@ public:
      */
     static fBase_c* createRoot(fProfName profName, u32 param, u8 groupType);
 };
+
+ENUM_ALLOW_BITWISE(fBase_c::CHILD_STOP_STATE_e);
+
+inline bool fBase_c::isChildStopState(
+    CHILD_STOP_STATE_e i_flag
+) const {
+    return !!(m_childStopState & i_flag);
+}
+
+inline void fBase_c::setChildStopState(
+    CHILD_STOP_STATE_e i_flag
+) {
+    m_childStopState |= i_flag;
+}
+
+inline void fBase_c::clearChildStopState(
+    CHILD_STOP_STATE_e i_flag
+) {
+    m_childStopState &= ~i_flag;
+}

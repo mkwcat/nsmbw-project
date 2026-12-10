@@ -32,7 +32,7 @@ public:
 
     u8 GetCurrentCameraID() const { return mCameraId; }
 
-    inline LightSetting* getLightSetting() { return &mLightSetting; }
+    LightSetting* getLightSetting() { return &mLightSetting; }
 
 private:
     u32                       WORD_0xE8;

@@ -138,7 +138,7 @@ void dBalloonMng_c::execute() {
             dProf::EN_HATENA_BALLOON, fParam_c<daEnHatenaBalloon_c>({.has_item = 1}),
             (const mVec3_c[1]) {{0.0f, 0.0f, 7300.0f}}, nullptr, 0
         )) {
-        mLastBalloonId = balloon->mUniqueID;
+        mLastBalloonId = balloon->getUniqueID();
     }
 }
 
@@ -165,7 +165,7 @@ void dBalloonMng_c::createSwarmBalloon() {
             fParam_c<daEnHatenaBalloon_c>({.green_demon = true, .has_item = true}),
             (const mVec3_c[1]) {{0.0f, 0.0f, 7300.0f}}, nullptr, 0
         )) {
-        mLastBalloonId = balloon->mUniqueID;
+        mLastBalloonId = balloon->getUniqueID();
     }
 }
 

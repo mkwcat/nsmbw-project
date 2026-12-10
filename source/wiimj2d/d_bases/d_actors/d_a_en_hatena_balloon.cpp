@@ -87,7 +87,7 @@ void daEnHatenaBalloon_c::model_set() {
         mItemModel.setAnm(mItemAnmChr);
         mItemAnmChr.setRate(0.5f);
 
-        if (fParam_c<daEnHatenaBalloon_c>(mParam).green_demon) {
+        if (fParam_c<daEnHatenaBalloon_c>(m_param).green_demon) {
             nw4r::g3d::ResAnmTexPat itemResAnmTexPat =
                 itemResFile.GetResAnmTexPat("I_kinoko_switch");
             mItemAnmTexPat.create(itemResMdl, itemResAnmTexPat, &mAllocator, nullptr, 1);
@@ -107,7 +107,7 @@ void daEnHatenaBalloon_c::anm_set(int);
 [[nsmbw(0x80112110)]]
 void daEnHatenaBalloon_c::createItem() {
     u32 type = 8; // Mushroom
-    if (fParam_c<daEnHatenaBalloon_c>(mParam).green_demon) {
+    if (fParam_c<daEnHatenaBalloon_c>(m_param).green_demon) {
         type = 7; // 1-Up
     }
 
@@ -115,7 +115,7 @@ void daEnHatenaBalloon_c::createItem() {
             dProf::EN_ITEM, fParam_c<daEnItem_c>({.create_type = 7, .type = type}),
             (const mVec3_c[1]) {{mPos.x, mPos.y + 8.0f, 600.0f}}, nullptr, 0
         )) {
-        dBalloonMng_c::m_instance->setItemId(item->mUniqueID);
+        dBalloonMng_c::m_instance->setItemId(item->getUniqueID());
     }
     dBalloonMng_c::m_instance->mCreateTimer = 0;
 
@@ -123,7 +123,7 @@ void daEnHatenaBalloon_c::createItem() {
         SndID::SE_OBJ_CMN_BALLOON_BREAK, dAudio::cvtSndObjctPos(mPos), 0
     );
 
-    if (fParam_c<daEnHatenaBalloon_c>(mParam).green_demon &&
+    if (fParam_c<daEnHatenaBalloon_c>(m_param).green_demon &&
         dGameRule_s::current.bubble_swarm_mode && dBalloonMng_c::mNoCloneTimer == 0) {
         dBalloonMng_c::m_instance->mSwarmTimer = 1;
         dBalloonMng_c::m_instance->createSwarmBalloon();
@@ -139,7 +139,7 @@ void daEnHatenaBalloon_c::remocon_times_check();
 
 [[nsmbw(0x801134F0)]]
 void daEnHatenaBalloon_c::remocon_shake_check() {
-    if (mHasItem && !fParam_c<daEnHatenaBalloon_c>(mParam).green_demon) {
+    if (mHasItem && !fParam_c<daEnHatenaBalloon_c>(m_param).green_demon) {
         return;
     }
 
@@ -148,7 +148,7 @@ void daEnHatenaBalloon_c::remocon_shake_check() {
         return;
     }
 
-    if (mHasItem && fParam_c<daEnHatenaBalloon_c>(mParam).green_demon) {
+    if (mHasItem && fParam_c<daEnHatenaBalloon_c>(m_param).green_demon) {
         m_shake_check_timer = 30;
         m_countdown_anm     = 31;
         anm_set(1);

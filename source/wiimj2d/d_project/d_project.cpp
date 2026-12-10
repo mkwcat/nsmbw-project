@@ -34,7 +34,7 @@ void dProject_c::preCModuleInit(
 }
 
 dProject_c::dProject_c() {
-    mHeap::ScopeHeap_c scope{0};
+    mHeap::AutoCurrentHeap_c scope{0};
 
     dDebugOpt::readConfig();
 

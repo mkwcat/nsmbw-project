@@ -36,7 +36,7 @@ daEnBigWrturn_c::daEnBigWrturn_c() {
 fBase_c::PACK_RESULT_e daEnWrturn_c::create() {
     m_0x72C = mPos;
 
-    if (mProfName == dProf::EN_BIG_WIRE_TURN) {
+    if (m_profName == dProf::EN_BIG_WIRE_TURN) {
         m_wireType = WireType_e::L;
         m_0x72C.x -= 96.0f;
         m_0x72C.y += 32.0f;

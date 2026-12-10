@@ -18,7 +18,7 @@ void daChukanPoint_c::setCyuukanData() {
     WORLD_e     world   = scene->mWorld;
     STAGE_e     stage   = scene->mStage;
     u8          course  = scene->mCourse;
-    int         index   = mParam & 1;
+    int         index   = m_param & 1;
 
     if (cyuukan->isCyuukanStart(index, world, stage)) {
         mPlrNo = cyuukan->getPlrNo(index);

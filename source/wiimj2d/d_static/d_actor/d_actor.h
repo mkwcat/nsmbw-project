@@ -403,7 +403,7 @@ public:
     static dActorEx_c* get(
         fBase_c* base
     ) {
-        if (auto* ex = base->getEx(); ex && ex->mBaseType >= BaseType_e::dActor) {
+        if (auto* ex = base->getExP(); ex && ex->mBaseType >= BaseType_e::dActor) {
             return static_cast<dActorEx_c*>(ex);
         }
         return nullptr;
@@ -412,7 +412,7 @@ public:
     static dActorEx_c* get(
         dActor_c* base
     ) {
-        return static_cast<dActorEx_c*>(base->getEx());
+        return static_cast<dActorEx_c*>(base->getExP());
     }
 
     u8 mIsCarried     : 1 = 0;

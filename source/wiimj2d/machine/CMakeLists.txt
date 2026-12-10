@@ -13,23 +13,23 @@ target_sources(project PRIVATE
 # NSMBW          .text:  0x80164630 - 0x80165210
     m_3d/m_3d.cpp
 # NSMBW          .text:  0x80165210 - 0x80165660
-    m_3d/m_3d_anmchr.cpp
+    m_3d/m_3d_anmChr.cpp
 # NSMBW          .text:  0x80165660 - 0x80165960
-    m_3d/m_3d_anmchrblend.cpp
+    m_3d/m_3d_anmChrBlend.cpp
 # NSMBW          .text:  0x80165960 - 0x80166560
-    m_3d/m_3d_anmmatclr.cpp
+    m_3d/m_3d_anmMatClr.cpp
 # NSMBW          .text:  0x80166560 - 0x80167140
-    m_3d/m_3d_anmtexpat.cpp
+    m_3d/m_3d_anmTexPat.cpp
 # NSMBW          .text:  0x80167140 - 0x80167D80
-    m_3d/m_3d_anmtexsrt.cpp
+    m_3d/m_3d_anmTexSrt.cpp
 # NSMBW          .text:  0x80167D80 - 0x80168000
-    m_3d/m_3d_anmvis.cpp
+    m_3d/m_3d_anmVis.cpp
 # NSMBW          .text:  0x80168000 - 0x80168240
     m_3d/m_3d_banm.cpp
 # NSMBW          .text:  0x80168240 - 0x80168C80
     m_3d/m_3d_bmdl.cpp
 # NSMBW          .text:  0x80168C80 - 0x80168E50
-    m_3d/m_3d_calcratio.cpp
+    m_3d/m_3d_calcRatio.cpp
 # NSMBW          .text:  0x80168E50 - 0x80169360
     m_3d/m_3d_fanm.cpp
 # NSMBW          .text:  0x80169360 - 0x801696A0
@@ -37,7 +37,7 @@ target_sources(project PRIVATE
 # NSMBW          .text:  0x801696A0 - 0x8016A150
     m_3d/m_3d_mdl.cpp
 # NSMBW          .text:  0x8016A150 - 0x8016A430
-    m_3d/m_3d_scnleaf.cpp
+    m_3d/m_3d_scnLeaf.cpp
 # NSMBW          .text:  0x8016A430 - 0x8016A5A0
     m_3d/m_3d_smdl.cpp
 

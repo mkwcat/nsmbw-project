@@ -9,11 +9,11 @@
 
 [[nsmbw(0x8006C420)]]
 dBase_c::dBase_c() {
-    mpKindString = getKindString();
-    mpNameString = dProf::getName(mProfName);
+    m_kindString     = getKindString();
+    m_profNameString = dProf::getName(m_profName);
 
     if (dDebugOpt::print_base_creation) {
-        OS_REPORT("Create: %s, %08lx ->%p\n", mpNameString, mParam, static_cast<void*>(this));
+        OS_REPORT("Create: %s, %08lx ->%p\n", m_profNameString, m_param, static_cast<void*>(this));
     }
 }
 
@@ -24,10 +24,10 @@ dBase_c::dBase_c() {
 [[nsmbw(0x8006C490)]]
 dBase_c::~dBase_c() {
     if (dDebugOpt::print_base_creation) {
-        OS_REPORT("Delete: %s, %08lx ->%p\n", mpNameString, mParam, static_cast<void*>(this));
+        OS_REPORT("Delete: %s, %08lx ->%p\n", m_profNameString, m_param, static_cast<void*>(this));
     }
 
-    mOwnedTree.~cUnaryTreeMg_c();
+    m_tree.~cUnaryTreeMg_c();
 }
 
 /**

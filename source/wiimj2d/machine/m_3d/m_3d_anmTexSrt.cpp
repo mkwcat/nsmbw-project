@@ -1,7 +1,7 @@
-// m_3d_anmtexsrt.cpp
+// m_3d_anmTexSrt.cpp
 // NSMBW .text: 0x80167140 - 0x80167D80
 
-#include "m_3d_anmtexsrt.h"
+#include "m_3d_anmTexSrt.h"
 
 namespace m3d {
 

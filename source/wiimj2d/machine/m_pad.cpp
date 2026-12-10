@@ -218,13 +218,13 @@ void endPad() {
 
 [[nsmbw(0x8016F570)]]
 PadID setCurrentChannel(
-    PadID id
+    PadID i_pad
 ) {
-    if (std::exchange(g_currentCore, g_coreUnordered[g_channel[id]]) !=
-        g_coreUnordered[g_channel[id]]) {
-        OS_REPORT("New current core: %s\n", slu::to_string(g_channel[id]));
+    if (std::exchange(g_currentCore, g_coreUnordered[g_channel[i_pad]]) !=
+        g_coreUnordered[g_channel[i_pad]]) {
+        OS_REPORT("New current core: %s\n", slu::to_string(g_channel[i_pad]));
     }
-    return std::exchange(g_currentCoreID, id);
+    return std::exchange(g_currentCoreID, i_pad);
 }
 
 [[nsmbw(0x8016F5A0)]]
@@ -272,13 +272,13 @@ void setPlayerOrder(
 }
 
 void setPlayerOrder(
-    PadID id, CH_e chan
+    PadID i_pad, CH_e chan
 ) {
-    OS_REPORT("Register player #%d: %s\n", id, slu::to_string(chan));
+    OS_REPORT("Register player #%d: %s\n", i_pad, slu::to_string(chan));
 
-    g_channel[id] = chan;
-    g_core[id]    = g_coreUnordered[chan];
-    g_currentCore = g_core[g_currentCoreID];
+    g_channel[i_pad] = chan;
+    g_core[i_pad]    = g_coreUnordered[chan];
+    g_currentCore    = g_core[g_currentCoreID];
 }
 
 PATCH_REFERENCES(

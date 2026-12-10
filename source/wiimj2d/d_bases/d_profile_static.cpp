@@ -201,7 +201,7 @@ const char* getFormattedName(
         }
     }
 
-    return getFormattedName(base->mProfName);
+    return getFormattedName(base->getProfName());
 }
 
 const char* getFormattedName(

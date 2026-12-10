@@ -42,7 +42,7 @@ fBase_c* fManager_c::getNextBase(
         return static_cast<fTrNdBa_c*>(m_connectManage.getRootNode())->getOwner();
     }
 
-    if (fTrNdBa_c* next = from->mMng.mConnectNode.getTreeNext(); next) {
+    if (fTrNdBa_c* next = from->m_manage.mConnectNode.getTreeNext(); next) {
         return next->getOwner();
     }
     return nullptr;

@@ -54,7 +54,7 @@ void daBossKoopaJrDemo_c::initialize() {
         {22.0f, 10.0f, -2.5f},
     };
 
-    mDemoNum      = mParam & 0xF;
+    mDemoNum      = m_param & 0xF;
     mAirshipDemoX = mXBased = mPos.x + sc_doomship_offset[mDemoNum].x / 2.0f * 16.0f;
     mAirshipDemoY           = mPos.y - sc_doomship_offset[mDemoNum].y / 2.0f * 16.0f;
     mPlayerStandCenter      = mXBased + sc_doomship_offset[mDemoNum].z * 16.0f;

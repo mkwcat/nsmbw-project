@@ -2,7 +2,7 @@
 #define M3D_M_MDL_H
 
 #include "m_3d_banm.h"
-#include "m_3d_calcratio.h"
+#include "m_3d_calcRatio.h"
 #include "m_3d_smdl.h"
 #include <nw4r/g3d/g3d_anmchr.h>
 #include <nw4r/g3d/g3d_calcworld.h>
@@ -55,20 +55,20 @@ public:
         void setBlendFrame(f32);
         void calcBlend();
 
-        mAllocator_c* getAllocator() { return mpAlloc; }
+        mAllocator_c* getAllocator() { return m_allocator; }
 
         void setBaseCallback(
             callback_c* cb
         ) {
-            mpBaseCallback = cb;
+            m_baseCallback = cb;
         }
 
     private:
-        /* 0x04 */ calcRatio_c              mCalcRatio;
-        /* 0x24 */ int                      mNumNode;
-        /* 0x28 */ nw4r::g3d::ChrAnmResult* mpNodes;
-        /* 0x2C */ callback_c*              mpBaseCallback;
-        /* 0x30 */ mAllocator_c*            mpAlloc;
+        /* 0x04 */ calcRatio_c              m_calcRatio;
+        /* 0x24 */ int                      m_nodeNum;
+        /* 0x28 */ nw4r::g3d::ChrAnmResult* m_node_p;
+        /* 0x2C */ callback_c*              m_baseCallback;
+        /* 0x30 */ mAllocator_c*            m_allocator;
     };
 
     /* 0x80169E10 */
@@ -86,7 +86,7 @@ public:
     void setAnm(banm_c&, f32);
 
 private:
-    /* 0x0C */ mdlCallback_c mCallback;
+    /* 0x0C */ mdlCallback_c m_callback;
 };
 
 } // namespace m3d

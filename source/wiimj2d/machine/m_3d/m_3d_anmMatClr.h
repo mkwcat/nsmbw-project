@@ -1,5 +1,4 @@
-#ifndef M3D_M_ANMMATCLR_H
-#define M3D_M_ANMMATCLR_H
+#pragma once
 
 #include "m_3d_bmdl.h"
 #include "m_3d_fanm.h"
@@ -15,16 +14,16 @@ class anmMatClr_c : public banm_c {
         virtual ~child_c();
         virtual int getType() const override;
 
-        static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr, bool);
-        bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr, mAllocator_c*, u32*);
-        void setAnm(bmdl_c&, nw4r::g3d::ResAnmClr, playMode_e);
+        static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr i_resAnm, bool);
+        bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr i_resAnm, mAllocator_c*, u32*);
+        void setAnm(bmdl_c&, nw4r::g3d::ResAnmClr i_resAnm, playMode_e);
         void releaseAnm();
         void setFrmCtrlDefault(nw4r::g3d::ResAnmClr&, playMode_e);
     };
 
 public:
     anmMatClr_c()
-        : mpChildren(nullptr) {}
+        : m_child_p(nullptr) {}
 
     virtual ~anmMatClr_c();
 
@@ -32,10 +31,10 @@ public:
     virtual void remove() override;
     virtual void play() override;
 
-    bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr, mAllocator_c*, u32*, s32);
-    static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr, s32, bool);
+    bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr i_resAnm, mAllocator_c*, u32*, s32);
+    static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmClr i_resAnm, s32, bool);
 
-    void setAnm(bmdl_c&, nw4r::g3d::ResAnmClr, s32, playMode_e);
+    void setAnm(bmdl_c&, nw4r::g3d::ResAnmClr i_resAnm, s32, playMode_e);
 
     void play(s32);
     f32  getFrame(s32) const;
@@ -52,9 +51,7 @@ public:
     f32  getFrameStart(s32) const;
 
 private:
-    child_c* mpChildren;
+    child_c* m_child_p;
 };
 
 } // namespace m3d
-
-#endif

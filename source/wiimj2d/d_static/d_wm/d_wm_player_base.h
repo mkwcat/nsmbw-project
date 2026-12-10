@@ -61,7 +61,7 @@ public:
     // Inline Instance Methods
     // ++++++
 
-    int getPlayerNo() const { return mParam & 0xF; }
+    int getPlayerNo() const { return m_param & 0xF; }
 
 public:
     // Instance Variables

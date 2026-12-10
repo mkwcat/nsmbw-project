@@ -14,9 +14,9 @@ class anmTexPat_c : public banm_c {
         virtual ~child_c();
         virtual int getType() const override;
 
-        static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat, bool);
-        bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat, mAllocator_c*, u32*);
-        void setAnm(m3d::bmdl_c&, nw4r::g3d::ResAnmTexPat, m3d::playMode_e);
+        static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat i_resAnm, bool);
+        bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat i_resAnm, mAllocator_c*, u32*);
+        void setAnm(m3d::bmdl_c&, nw4r::g3d::ResAnmTexPat i_resAnm, m3d::playMode_e);
         void releaseAnm();
         void setFrmCtrlDefault(nw4r::g3d::ResAnmTexPat&, playMode_e);
     };
@@ -34,10 +34,10 @@ public:
     virtual void remove() override;
     virtual void play() override;
 
-    bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat, mAllocator_c*, u32*, s32);
-    static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat, s32, bool);
+    bool create(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat i_resAnm, mAllocator_c*, u32*, s32);
+    static u32 heapCost(nw4r::g3d::ResMdl, nw4r::g3d::ResAnmTexPat i_resAnm, s32, bool);
 
-    void setAnm(bmdl_c&, nw4r::g3d::ResAnmTexPat, s32, playMode_e);
+    void setAnm(bmdl_c&, nw4r::g3d::ResAnmTexPat i_resAnm, s32, playMode_e);
 
     void play(s32);
     f32  getFrame(s32) const;
@@ -49,7 +49,7 @@ public:
     void setFrameStart(f32, s32);
 
 private:
-    child_c* mpChildren;
+    child_c* m_child_p;
 };
 
 } // namespace m3d

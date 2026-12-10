@@ -594,10 +594,10 @@ void dump(
 ) {
     std::fprintf(
         out, "-----%08lX: %03d: '%s'-----\r\n", reinterpret_cast<std::size_t>(base),
-        base->mProfName, dProf::getName(base->mProfName)
+        base->getProfName(), dProf::getName(base->getProfName())
     );
 
-    dProfName staticName = dProf::toStatic(base->mProfName);
+    dProfName staticName = dProf::toStatic(base->getProfName());
     dumpStructure(out, static_cast<const void*>(base), c_profileToStructure[staticName]);
 }
 

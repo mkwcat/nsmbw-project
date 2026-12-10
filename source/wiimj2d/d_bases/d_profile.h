@@ -106,7 +106,7 @@ constexpr T* cast(
         // Everything is a dBase_c
         return static_cast<T*>(base);
     } else if (base) {
-        if (hasProfile<T>(base->mProfName, static_cast<const T*>(nullptr))) {
+        if (hasProfile<T>(base->getProfName(), static_cast<const T*>(nullptr))) {
             return static_cast<T*>(base);
         }
     }

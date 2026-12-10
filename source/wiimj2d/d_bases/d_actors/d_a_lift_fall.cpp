@@ -33,7 +33,7 @@ bool daLiftFall_c::checkRideStart() const {
         }
     }
 
-    int minPlr = (mParam >> 12) & 0xF;
+    int minPlr = (m_param >> 12) & 0xF;
     if (minPlr == 0) {
         // Just enforce one player minimum instead of 25%
         minPlr = 1;

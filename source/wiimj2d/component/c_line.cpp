@@ -4,4 +4,4 @@
 #include "c_line.h"
 
 [[nsmbw(0x801610A0)]]
-bool cLineMg_c::removeLineNode(cLineNd_c* node);
+bool cLineMg_c::removeLineNode(cLineNd_c* i_remove);
