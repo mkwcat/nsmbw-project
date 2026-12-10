@@ -1,7 +1,7 @@
 #pragma once
 
 #include "d_actor_state.h"
-#include "state/s_State.h"
+#include "s_State.h"
 
 class daKoopaShipForAirshipDemo_c : public dActorMultiState_c {
     SIZE_ASSERT(0x630);

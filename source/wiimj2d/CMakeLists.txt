@@ -2,7 +2,7 @@ add_subdirectory(d_static)
 add_subdirectory(d_error)
 add_subdirectory(d_stage)
 add_subdirectory(d_bases)
-add_subdirectory(state)
+add_subdirectory(standard)
 
 # Add for current directory
 

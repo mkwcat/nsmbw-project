@@ -1,7 +1,7 @@
 #pragma once
 
 #include "d_enemy.h"
-#include "state/s_State.h"
+#include "s_State.h"
 
 class daKoopaShipForCastleDemo_c : public dEn_c {
     SIZE_ASSERT(0x948);
