@@ -6,6 +6,7 @@
 #include "c_json.h"
 #include "d_mj2d_game.h"
 #include "d_mj2d_json.h"
+#include <revolution/dvd.h>
 #include <revolution/os/OSError.h>
 #include <slu/concepts.hpp>
 #include <slu/djb2a.hpp>
@@ -50,6 +51,11 @@ constexpr auto cDebugConfigName = "mkwcat-nsmbw-debug.json";
 } // namespace
 
 void readConfig() {
+    if (DVDConvertPathToEntrynum(cDebugConfigName) == -1) {
+        OS_REPORT("No %s present\n", cDebugConfigName);
+        return;
+    }
+
     cJson::DvdReader_c r(cDebugConfigName);
 
     OSContext          context;
@@ -68,7 +74,7 @@ void readConfig() {
     );
 
     if (r.end()) {
-        OS_REPORT("No %s present\n", cDebugConfigName);
+        OS_REPORT("%s is empty\n", cDebugConfigName);
         return;
     }
 
