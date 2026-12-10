@@ -401,7 +401,7 @@ bool daWmPlayer_c::startGame(
     info->mCurrentWorldNo = +world;
     info->mCurrentStageNo = +stage;
     info->m_isOtasuke     = false;
-    if (dWmLib::IsSingleEntry()) {
+    if (!dWmLib::IsSingleEntry()) {
         info->mKinopioCourseInvalid[world] = true;
         info->mKinopioCourseNo[world]      = STAGE_e::COUNT;
     }
