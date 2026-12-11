@@ -476,6 +476,45 @@ target_sources(project PRIVATE
 )
 
 #
+# WIIMJ2D.dol
+# NSMBW          .text:  0x800FFF80 - 0x801000F0
+#
+target_sources(project PRIVATE
+# NSMBW          .text:  0x800FFF80 - 0x801000F0
+    d_stage_field.cpp
+)
+
+#
+# WIIMJ2D.dol
+# NSMBW          .text:  0x80106F00 - 0x80109020
+#
+target_sources(project PRIVATE
+# NSMBW          .text:  0x80106F00 - 0x80106FF0
+  # d_error/d_RomFontMgr.cpp
+# NSMBW          .text:  0x80106FF0 - 0x801073C0
+  # d_error/d_TextWriter.cpp
+# NSMBW          .text:  0x801073C0 - 0x801073F0
+  # d_error/d_TextWriterBase.cpp
+# NSMBW          .text:  0x801073F0 - 0x801079A0
+  # d_error/d_dvd_error.cpp
+# NSMBW          .text:  0x801079A0 - 0x80107FD0
+  # d_error/d_dvd_error_wide_msg.cpp
+# NSMBW          .text:  0x80107FD0 - 0x80109020
+    d_error/d_reset.cpp
+)
+
+#
+# WIIMJ2D.dol
+# NSMBW          .text:  0x80109020 - 0x8010B050
+#
+target_sources(project PRIVATE
+# NSMBW          .text:  0x80109020 - 0x8010A3D0
+    d_managers/d_hbm.cpp
+# NSMBW          .text:  0x8010A3D0 - 0x8010A3D0
+  # d_nitro.cpp
+)
+
+#
 # d_bases.rel
 # NSMBW   d_bases.text:  0x8092F020 - 0x80932F60
 #

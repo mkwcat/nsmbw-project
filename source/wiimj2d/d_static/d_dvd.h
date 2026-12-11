@@ -41,13 +41,13 @@ public:
     // Inline Instance Methods
     // ^^^^^^
 
-    constexpr u32 getSize() const { return mSize; }
+    constexpr u32 getSize() const { return m_res_size; }
 
 private:
-    u32        mSize;
-    u32        mCommand;
-    EGG::Heap* mpHeap;
-    void*      mpBuffer;
+    u32        m_res_size;
+    u32        m_command;
+    EGG::Heap* m_heap_p;
+    void*      m_res_p;
 };
 
 } // namespace dDvd

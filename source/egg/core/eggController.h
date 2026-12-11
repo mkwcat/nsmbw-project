@@ -263,14 +263,14 @@ public:
     void startPatternRumble(const char* pattern, int frame, bool force);
     void startPowerFrameRumble(f32 power, int frame, bool force);
 
-    NSMBW_ONLY(
+#if is_nsmbw
 private:
     template <class Self, class T>
     using CastReturnType =
         std::conditional_t<std::is_const_v<std::remove_reference_t<Self>>, const T*, T*>;
 
 public:
-    inline constexpr auto getCoreController(
+    constexpr auto getCoreController(
         this auto& self
     ) -> CastReturnType<decltype(self), CoreController> {
         if constexpr (std::is_same_v<std::remove_cvref_t<decltype(self)>, CoreController>) {
@@ -292,30 +292,29 @@ public:
         }
     }
 
+    constexpr auto getGCController(
+        this auto& self
+    ) -> CastReturnType<decltype(self), GCController> {
+        if constexpr (std::is_same_v<std::remove_cvref_t<decltype(self)>, GCController>) {
+            return &self;
+        } else {
+            auto* gc = slu::vtable::cast<CastReturnType<decltype(self), GCController>>(&self);
+            return gc;
+        }
+    }
 
-        inline constexpr auto getGCController(this auto& self)
-            ->CastReturnType<decltype(self), GCController> {
-                if constexpr (std::is_same_v<std::remove_cvref_t<decltype(self)>, GCController>) {
-                    return &self;
-                } else {
-                    auto* gc =
-                        slu::vtable::cast<CastReturnType<decltype(self), GCController>>(&self);
-                    return gc;
-                }
-            }
-
-        inline constexpr auto getClassicController(this auto& self)
-            ->CastReturnType<decltype(self), ClassicController> {
-                if constexpr (std::is_same_v<
-                                  std::remove_cvref_t<decltype(self)>, ClassicController>) {
-                    return &self;
-                } else {
-                    auto* classic =
-                        slu::vtable::cast<CastReturnType<decltype(self), ClassicController>>(&self);
-                    return classic;
-                }
-            }
-    )
+    constexpr auto getClassicController(
+        this auto& self
+    ) -> CastReturnType<decltype(self), ClassicController> {
+        if constexpr (std::is_same_v<std::remove_cvref_t<decltype(self)>, ClassicController>) {
+            return &self;
+        } else {
+            auto* classic =
+                slu::vtable::cast<CastReturnType<decltype(self), ClassicController>>(&self);
+            return classic;
+        }
+    }
+#endif
 };
 
 class ControllerRumbleMgr;
@@ -390,7 +389,7 @@ public:
 
     const CoreController* getCoreController() const { return this; }
 
-    inline bool connected() const { return mFlag.on(1); }
+    bool connected() const { return mFlag.on(1); }
 
 public:
     // Instance Variables
